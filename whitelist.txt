@@ -35,7 +35,7 @@
 ! -----------------------------------------------------------------------
 
 ! --- Sincronización Temporal (NTP) y STUN validación de reloj y NAT traversal ---
-@@/^time\.(google\.com|apple\.com|windows\.com|xtracloud\.net)$/
+@@/^time\.(google\.com|apple\.com|windows\.com|(izat|xtra)cloud\.net)$/
 @@|stun.l.google.com^
 
 ! --- Portales Cautivos y Validación de Red (NCSI) detección de acceso a internet en sistemas operativos ---
@@ -79,6 +79,8 @@
 @@|push.services.mozilla.com^
 ! [EX.HYB] Samsung Push Service (Enrutamiento GLD, entrega push Galaxy; telemetría de registro acoplada)
 @@/^(gld\.push\.samsungosp|sdk\.pushmessage\.samsung)\.com$/
+! [EX.HYB] OneSignal Push API (Registro de dispositivos y entrega de notificaciones push en apps de terceros; telemetría acoplada)
+@@|api.onesignal.com^
 
 ! --- Ecosistema Apple (iCloud, iOS, macOS) sincronización, actualizaciones y localización ---
 ! [EX.HYB] Apple Location Services (Geolocalización asistida Wi-Fi/GPS; telemetría de celdas y puntos de acceso)
@@ -103,7 +105,7 @@
 ! [EX.HYB] OPPO / OnePlus / Realme OTA & COTA (Actualizaciones de sistema y perfiles de operador ColorOS/OxygenOS; telemetría acoplada)
 @@/^(ota\.coloros\.com|(cota-service-sg|sau-server-(sg|eu|us|in))\.allawnos\.com)$/
 ! [EX.HYB] Xiaomi Cloud & Find Device (Sincronización de cuenta Mi Cloud, galería y rastreo de dispositivo; telemetría acoplada)
-@@/^(api(\.g)?|find\.api|(us\.)?(findapi|galleryapi|statusapi))\.micloud\.xiaomi\.net$/
+@@/^(api(\.g)?|(us\.)?(find\.?api|galleryapi|statusapi))\.micloud\.xiaomi\.net$/
 ! [EX.HYB] Xiaomi GetApps (Tienda oficial de aplicaciones y actualizaciones de sistema Xiaomi; métricas de uso acopladas)
 @@/^(eu\.|sg\.)?global\.market\.xiaomi\.com$/
 ! [EX.HYB] Xiaomi Push Service / MiPush (Enrutamiento, registro y entrega de notificaciones push en MIUI/HyperOS; telemetría acoplada)
@@ -135,14 +137,17 @@
 ! --- Pasarelas de Pago y Billeteras Digitales ---
 ! [EX.HYB] PayPal Mobile Auth (Validación de sesión y prevención de bucles 2FA en app; telemetría antifraude acoplada)
 @@|b.stats.paypal.com^
-! [EX.HYB] Stripe Radar (Evaluación de riesgo transaccional y validación 3D Secure; telemetría antifraude acoplada)
-@@|m.stripe.network^
+! [EX.HYB] Stripe Radar & Stripe.js (Evaluación antifraude, validación PCI-DSS y 3D Secure en pagos; telemetría acoplada)
+@@/^m\.stripe\.(com|network)$/
 
 ! --- Comercio Electrónico Transaccional plataformas de compra y checkout ---
 ! [EX.HYB] Amazon Shopping App (Carga de fichas y resultados en enlaces directos; nodo híbrido de intercambio publicitario AAX)
 @@|aax-us-east-retail-direct.amazon.com^
 ! [EX.HYB] VTEX IO Commerce CDN (Activos de interfaz y scripts de checkout en tiendas minoristas; rutas de rastreo acopladas)
 @@|io.vtex.com.br^
+@@|img.alicdn.com^
+! [EX.HYB] Alibaba / AliExpress Session & Anti-Fraud (Identificador UTDID/AUDID para carga de pedidos y sesión; telemetría acoplada)
+@@|audid-api.taobao.com^
 
 
 ! [CAT:5] ENTRETENIMIENTO, MEDIOS Y PROTECCION DRM
@@ -176,6 +181,8 @@
 
 ! --- Plataformas, Publishers y Servicios Multijugador ---
 @@|dl.listdl.com^
+! [EX.HYB] Quago Behavioral Security (Validación de integridad y biometría conductual anti-bot en juegos móviles; telemetría de sensores acoplada)
+@@|api.quago.io^
 
 
 ! [CAT:8] HARDWARE ESPECIALIZADO, SMART TV E IOT
