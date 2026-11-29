@@ -108,6 +108,8 @@
 @@/^(eu\.|sg\.)?global\.market\.xiaomi\.com$/
 ! [EX.HYB] Xiaomi Push Service / MiPush (Enrutamiento, registro y entrega de notificaciones push en MIUI/HyperOS; telemetría acoplada)
 @@/^((resolver\.msg(\.global)?|(sg\.)?app\.chat\.global)\.xiaomi\.net|register\.xmpush\.xiaomi\.com)$/
+! [EX.HYB] Xiaomi Security / Antivirus (Actualizaciones de firmas y definiciones de seguridad MIUI/HyperOS; telemetría acoplada)
+@@|api.sec.intl.miui.com^
 ! [EX.HYB] Huawei Mobile Services / GRS (Enrutamiento regional y push HMS Core; telemetría acoplada)
 @@/^grs\.(dbankcloud\.(asia|cn|com|eu|ru)|platform\.dbankcloud\.(asia|cn|com|eu))$/
 
@@ -161,8 +163,8 @@
 
 ! --- Redes Sociales y Contenido Multimedia ---
 @@|gateway.instagram.com^
-! [EX.HYB] Instagram App & Graph API (Feed, historias, DMs y login OAuth; telemetría y anuncios acoplados)
-@@/^(graph|i)\.instagram\.com$/
+! [EX.HYB] Instagram App & Graph API (Feed, historias, DMs, login OAuth y respaldo de API; telemetría y anuncios acoplados)
+@@/^(graph(-fallback)?|i)\.instagram\.com$/
 @@|api.snapkit.com^
 @@/^(ton|video)\.twimg\.com$/
 @@|p16-capcut-sign-sg.ibyteimg.com^
@@ -189,6 +191,8 @@
 @@|time.samsungcloudsolution.com^
 ! [EX.HYB] Samsung Cloud Solution Bootstrap, CDN & OEM (Conectividad de red, paquetes de sistema y políticas de Smart Hub; telemetría y Query Storms)
 @@/^(cdn|lcprd1|oempprd)\.samsungcloudsolution\.net$/
+! [EX.HYB] Samsung Cloud Solution CDN .com (Validación de conectividad check.xml y descargas de firmware Tizen; telemetría y Query Storms)
+@@|cdn.samsungcloudsolution.com^
 
 ! --- Ecosistema LG Smart TV (webOS) y ThinQ ---
 ! [EX.HYB] LG Content Store Assets (Iconos, carátulas y acuerdos EULA de apps en webOS; incluido en listas agresivas de Smart TV)
@@ -202,6 +206,8 @@
 @@|reverselookup.quicksetcloud.com^
 ! [EX.HYB] Pluto TV HLS Stitcher (Ensamblaje y entrega de manifiestos de video en vivo; inserción de anuncios SSAI acoplada)
 @@/^(stitcher(-ipv4)?|cfd-v4-service-channel-stitcher-[a-z0-9-]+\.prd)\.pluto\.tv$/
+! [EX.HYB] Pluto TV Multi-CDN (Entrega de flujos de video HLS/DRM; publicidad SSAI acoplada)
+@@|mcdn-01.plutotv.net^
 
 
 ! [CAT:9] DIAGNOSTICO DE RED Y OVERRIDES LOCALES
