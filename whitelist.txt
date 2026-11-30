@@ -53,7 +53,8 @@
 
 ! --- Sistemas Anti-Bot, CAPTCHA y Gestión de Consentimiento ---
 @@|api-js.datadome.co^
-@@/^((client|collector(-px[a-z0-9]+)?|ift)\.(perimeterx\.net|px-cloud\.net)|b\.px-cdn\.net)$/
+! [EX.HYB] HUMAN Security / PerimeterX Anti-Bot (Sensor cliente, validación de riesgo y CAPTCHA; perfilado acoplado)
+@@/^((client|collector(-px[a-z0-9]+)?|ift|ri)\.(perimeterx\.net|px-cloud\.net)|b\.px-cdn\.net)$/
 ! [EX.HYB] OneTrust CookieLaw (Gestión de consentimiento CMP; telemetría de preferencias acoplada)
 @@|cdn.cookielaw.org^
 ! [EX.HYB] OneTrust Geolocation (Resolución regional para inicialización del CMP; perfilado acoplado)
@@ -71,6 +72,10 @@
 @@/^geo(ver)?\.prod\.do\.dsp\.mp\.microsoft\.com$/
 ! [EX.HYB] Windows Settings & Push (Configuración dinámica del sistema, Windows Update y notificaciones WNS; telemetría acoplada)
 @@|settings-win.data.microsoft.com^
+! [EX.HYB] Microsoft Edge / Teams / Office ECS (Configuración remota y parámetros de arranque; telemetría de experimentación acoplada)
+@@|config.edge.skype.com^
+! [EX.HYB] Microsoft Redirects / Live (Redirección esencial de autenticación OAuth/MSA y soporte en Windows/Office; telemetría acoplada)
+@@|g.live.com^
 
 ! --- Notificaciones Push Multiplataforma entrega de mensajes en tiempo real ---
 @@/^(fcmtoken|firebaseinstallations|notifications-ueeshp-pa)\.googleapis\.com$/
@@ -81,6 +86,7 @@
 @@/^(gld\.push\.samsungosp|sdk\.pushmessage\.samsung)\.com$/
 ! [EX.HYB] OneSignal Push API (Registro de dispositivos y entrega de notificaciones push en apps de terceros; telemetría acoplada)
 @@|api.onesignal.com^
+@@|shortintl.push.heytapmobile.com^
 
 ! --- Ecosistema Apple (iCloud, iOS, macOS) sincronización, actualizaciones y localización ---
 ! [EX.HYB] Apple Location Services (Geolocalización asistida Wi-Fi/GPS; telemetría de celdas y puntos de acceso)
@@ -98,6 +104,8 @@
 @@|supl.google.com^
 @@/^(nts|path[1-3])\.xtracloud\.net$/
 @@/^t[1-3]\.gstatic\.com$/
+! [EX.HYB] Google Audit Recording (Registro obligatorio de consentimiento para Google Wallet y Find Hub; telemetría acoplada)
+@@|auditrecording-pa.googleapis.com^
 
 ! --- Ecosistemas Móviles Android (Motorola, OPPO, Samsung, Xiaomi, Huawei) ---
 ! [EX.HYB] OPPO / OnePlus / Realme ColorOS (Comprobación de conectividad y portales cautivos Wi-Fi; telemetría acoplada)
@@ -105,11 +113,13 @@
 ! [EX.HYB] OPPO / OnePlus / Realme OTA & COTA (Actualizaciones de sistema y perfiles de operador ColorOS/OxygenOS; telemetría acoplada)
 @@/^(ota\.coloros\.com|(cota-service-sg|sau-server-(sg|eu|us|in))\.allawnos\.com)$/
 ! [EX.HYB] Xiaomi Cloud & Find Device (Sincronización de cuenta Mi Cloud, galería y rastreo de dispositivo; telemetría acoplada)
-@@/^(api(\.g)?|(us\.)?(find\.?api|galleryapi|statusapi))\.micloud\.xiaomi\.net$/
+@@/^(api(\.g)?|((us|g)\.)?(find\.?api|galleryapi|statusapi))\.micloud\.xiaomi\.net$/
+! [EX.HYB] Xiaomi Device Auth & IoT (Registro de hardware, emisión de serviceToken y vinculación Xiaomi Home; telemetría acoplada)
+@@|api.device.xiaomi.net^
 ! [EX.HYB] Xiaomi GetApps (Tienda oficial de aplicaciones y actualizaciones de sistema Xiaomi; métricas de uso acopladas)
 @@/^(eu\.|sg\.)?global\.market\.xiaomi\.com$/
 ! [EX.HYB] Xiaomi Push Service / MiPush (Enrutamiento, registro y entrega de notificaciones push en MIUI/HyperOS; telemetría acoplada)
-@@/^((resolver\.msg(\.global)?|(sg\.)?app\.chat\.global)\.xiaomi\.net|register\.xmpush\.xiaomi\.com)$/
+@@/^((resolver\.msg(\.global)?|(sg\.)?app\.chat\.global)\.xiaomi\.net|register\.xmpush(\.global)?\.xiaomi\.com)$/
 ! [EX.HYB] Xiaomi Security / Antivirus (Actualizaciones de firmas y definiciones de seguridad MIUI/HyperOS; telemetría acoplada)
 @@|api.sec.intl.miui.com^
 ! [EX.HYB] Huawei Mobile Services / GRS (Enrutamiento regional y push HMS Core; telemetría acoplada)
@@ -122,7 +132,7 @@
 ! --- Autenticación 3D Secure (3DS) y Prevención de Fraude validación transaccional ---
 @@||cardinalcommerce.com^
 ! [EX.HYB] Forter Fraud Prevention (Validación antifraude y aprobación de pagos en checkout; perfilado de dispositivo acoplado)
-@@/^(api|cdn[0369])\.forter\.com$/
+@@/^((api|cdn[0369])\.forter\.com|[a-f0-9]+\.cdn4\.forter\.com)$/
 ! [EX.HYB] LexisNexis ThreatMetrix (Evaluación de riesgo transaccional en banca y pagos; fingerprinting acoplado)
 @@/^h(64)?\.online-metrix\.net$/
 ! [EX.HYB] Riskified Checkout Protection (Prevención de fraude y autorización de compras en e-commerce; telemetría de sesión acoplada)
@@ -130,15 +140,17 @@
 ! [EX.HYB] Sift Digital Trust & Safety (Detección de fraude en tiempo real para logins y pagos; telemetría de eventos acoplada)
 @@|api.sift.com^
 ! [EX.HYB] Signifyd Fraud Protection (Validación antifraude y perfilado de dispositivo en checkout; telemetría de sesión acoplada)
-@@|dp.signifyd.com^
+@@/^(dp|imgs)\.signifyd\.com$/
 ! [EX.HYB] BioCatch BanCoppel (Biometría conductual y prevención de fraude bancario; telemetría de sesión acoplada)
 @@|wup-biocatch-app.bancoppel.com^
+! [EX.HYB] Incognia Fraud Prevention (Inteligencia de riesgo e integridad de dispositivo/ubicación en banca y delivery; fingerprinting acoplado)
+@@|service4.us.incognia.com^
 
 ! --- Pasarelas de Pago y Billeteras Digitales ---
 ! [EX.HYB] PayPal Mobile Auth (Validación de sesión y prevención de bucles 2FA en app; telemetría antifraude acoplada)
 @@|b.stats.paypal.com^
 ! [EX.HYB] Stripe Radar & Stripe.js (Evaluación antifraude, validación PCI-DSS y 3D Secure en pagos; telemetría acoplada)
-@@/^m\.stripe\.(com|network)$/
+@@/^(m\.stripe\.(com|network)|q\.stripe\.com)$/
 
 ! --- Comercio Electrónico Transaccional plataformas de compra y checkout ---
 ! [EX.HYB] Amazon Shopping App (Carga de fichas y resultados en enlaces directos; nodo híbrido de intercambio publicitario AAX)
@@ -162,6 +174,9 @@
 @@|s.youtube.com^
 @@|graphql.api.dailymotion.com^
 
+! --- Activos Web y Tipografías entrega de fuentes web legítimas ---
+@@|use.typekit.net^
+
 
 ! [CAT:6] COMUNICACION INTERPERSONAL Y REDES SOCIALES
 ! ----------------------------------------------------
@@ -183,6 +198,9 @@
 @@|dl.listdl.com^
 ! [EX.HYB] Quago Behavioral Security (Validación de integridad y biometría conductual anti-bot en juegos móviles; telemetría de sensores acoplada)
 @@|api.quago.io^
+
+! --- Descargas y Distribución de Archivos ---
+@@|download1346.mediafire.com^
 
 
 ! [CAT:8] HARDWARE ESPECIALIZADO, SMART TV E IOT
