@@ -1,7 +1,6 @@
 ! Título: Aegis Lumina
 ! --------------------
-
-! [DESCRIPCIÓN] Lista blanca quirúrgica encargada de desbloquear dominios y endpoints críticos que los bloqueadores de tracking, telemetría o anuncios atrapan por error. Diseñada bajo dependencia estricta de red, privacidad absoluta y sintaxis exacta por defecto.
+! [DESCRIPCIÓN] Lista blanca quirúrgica de alta precisión diseñada para mitigar falsos positivos en servicios e infraestructura crítica causados por filtros de rastreo, telemetría y publicidad. Auditada bajo un modelo de Confianza Cero (Default-Deny), dependencia funcional estricta y reglas de coincidencia exacta para preservar la privacidad sin comprometer la operatividad de la red.
 
 
 ! [CAT:1] CONECTIVIDAD CORE, SINCRONIZACION DE TIEMPO Y PORTALES CAUTIVOS
@@ -65,7 +64,11 @@
 @@|gs-loc.apple.com^
 @@/^gsp[0-9]{1,2}-ssl\.apple\.com$/
 @@|gs-loc.ls-apple.com.akadns.net^
-@@/^cl[1-5]\.apple\.com$/
+@@|cl1.apple.com^
+@@|cl2.apple.com^
+@@|cl3.apple.com^
+@@|cl4.apple.com^
+@@|cl5.apple.com^
 @@/^gspe[0-9]{1,2}-ssl\.ls\.apple\.com$/
 @@|albert.apple.com^
 @@|gdmf.apple.com^
@@ -79,7 +82,9 @@
 @@|spot-pa.googleapis.com^
 @@|supl.google.com^
 @@|nts.xtracloud.net^
-@@/^path[1-3]\.xtracloud\.net$/
+@@|path1.xtracloud.net^
+@@|path2.xtracloud.net^
+@@|path3.xtracloud.net^
 @@|auditrecording-pa.googleapis.com^
 ! --- Ecosistemas Móviles Android (Motorola, OPPO, Samsung, Xiaomi, Huawei) ---
 @@|conn-service-eu-04.allawnos.com^
@@ -126,9 +131,9 @@
 @@|api.forter.com^
 @@|cdn0.forter.com^
 @@|cdn3.forter.com^
+@@|cdn4.forter.com^
 @@|cdn6.forter.com^
 @@|cdn9.forter.com^
-@@||cdn4.forter.com^
 @@|h.online-metrix.net^
 @@|h64.online-metrix.net^
 @@|beacon.riskified.com^
