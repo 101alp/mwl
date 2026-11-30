@@ -4,42 +4,21 @@
 ! [DESCRIPCIÓN] Lista blanca quirúrgica encargada de desbloquear dominios y
 !               endpoints críticos que los bloqueadores de tracking, telemetría
 !               o anuncios atrapan por error. Diseñada bajo dependencia estricta
-!               de red, privacidad absoluta y optimización DRY.
-
-! [SINTAXIS ADMITIDA PARA EXCEPCIONES]
-!   [EX.REC]  @@||...^    - Recursiva: Solo para CDNs estáticos o infraestructura sin rastreo.
-!   [EX.EXA]  @@|...^     - Exacta: Estándar por defecto para aislar endpoints únicos.
-!   [EX.REG]  @@/^...$/   - Regex: Obligatoria para agrupar >=2 nodos (DRY). Anclar (^ y $) y escapar (\.).
-!   [EX.HYB]  ! [EX.HYB]  - Híbrida: Marca obligatoria sobre nodos con función core + telemetría/ads acoplados.
-
-! [PROTOCOLO DE EDICION Y AUDITORIA]
-!   [POL.1]   INCLUSION: Permitir infraestructura core y nodos híbridos [EX.HYB] indispensables cuya
-!             ausencia rompa conectividad o funciones clave (ej. historial, feed, stream, login).
-!   [POL.2]   EXCLUSION: Prohibido añadir dominios puros de anuncios, banners promocionales
-!             (ej. discover.*), analítica pura (analytics.*, metrics.*) o rastreo de terceros.
-!   [POL.3]   ESTRUCTURA: Respetar categorías [CAT:1-9], subcategorías [SUB] y niveles [SUB-2] sin duplicar reglas.
-
-! [EXCEPCIONES PERMITIDAS EXCLUSIVAMENTE PARA]
-!   [SEC.1] Validación de red (NCSI), conectividad core y sincronización temporal.
-!   [SEC.2] Seguridad criptográfica, certificados de revocación y sistemas anti-bot.
-!   [SEC.3] Sistemas operativos, identidad cloud, notificaciones y ecosistemas móviles.
-!   [SEC.4] Servicios financieros, pasarelas de pago y motores de antifraude.
-!   [SEC.5] Entretenimiento, flujos de streaming y protocolos de protección DRM.
-!   [SEC.6] Comunicación interpersonal y redes sociales.
-!   [SEC.7] Gaming y ecosistemas de entretenimiento interactivo.
-!   [SEC.8] Hardware especializado, Smart TV e IoT.
-!   [SEC.9] Diagnóstico de red y overrides locales ($client).
+!               de red, privacidad absoluta y sintaxis exacta por defecto.
 
 
 ! [CAT:1] CONECTIVIDAD CORE, SINCRONIZACION DE TIEMPO Y PORTALES CAUTIVOS
 ! -----------------------------------------------------------------------
 
 ! --- Sincronización Temporal (NTP) y STUN validación de reloj y NAT traversal ---
-@@/^time\.(google\.com|apple\.com|windows\.com|(izat|xtra)cloud\.net)$/
+@@|time.apple.com^
+@@|time.google.com^
+@@|time.izatcloud.net^
+@@|time.xtracloud.net^
+@@|time.windows.com^
 @@|stun.l.google.com^
 
 ! --- Portales Cautivos y Validación de Red (NCSI) detección de acceso a internet en sistemas operativos ---
-! [EX.HYB] Xiaomi MIUI / HyperOS (Detección de portales cautivos y conectividad Wi-Fi; telemetría nativa acoplada)
 @@|connect.rom.miui.com^
 
 
@@ -47,83 +26,109 @@
 ! -------------------------------------------------------------------
 
 ! --- Navegación Segura (Safe Browsing) protección antiphishing y malware en navegadores ---
-@@/^(android-safebrowsing\.google\.com|safebrowsing\.google(apis)?\.com)$/
-@@/^ohttp-relay-safebrowsing-(android|chrome)\.google\.fastly-edge\.com$/
-@@/^(proxy|token)\.safebrowsing\.apple$/
+@@|android-safebrowsing.google.com^
+@@|safebrowsing.google.com^
+@@|safebrowsing.googleapis.com^
+@@|ohttp-relay-safebrowsing-android.google.fastly-edge.com^
+@@|ohttp-relay-safebrowsing-chrome.google.fastly-edge.com^
+@@|proxy.safebrowsing.apple^
+@@|token.safebrowsing.apple^
 
 ! --- Sistemas Anti-Bot, CAPTCHA y Gestión de Consentimiento ---
 @@|api-js.datadome.co^
-! [EX.HYB] HUMAN Security / PerimeterX Anti-Bot (Sensor cliente, validación de riesgo y CAPTCHA; perfilado acoplado)
-@@/^((client|collector(-px[a-z0-9]+)?|ift|ri)\.(perimeterx\.net|px-cloud\.net)|b\.px-cdn\.net)$/
-! [EX.HYB] OneTrust CookieLaw (Gestión de consentimiento CMP; telemetría de preferencias acoplada)
+@@|client.perimeterx.net^
+@@|collector.perimeterx.net^
+@@/^collector-px[a-z0-9]+\.perimeterx\.net$/
+@@|b.px-cdn.net^
+@@|client.px-cloud.net^
+@@|collector.px-cloud.net^
+@@/^collector-px[a-z0-9]+\.px-cloud\.net$/
 @@|cdn.cookielaw.org^
-! [EX.HYB] OneTrust Geolocation (Resolución regional para inicialización del CMP; perfilado acoplado)
 @@|geolocation.onetrust.com^
-! [EX.HYB] Usercentrics CMP (Gestión de consentimiento de cookies y privacidad; telemetría de preferencias acoplada)
-@@/^(api|app)\.usercentrics\.eu$/
+@@|api.usercentrics.eu^
+@@|app.usercentrics.eu^
 
 
 ! [CAT:3] SISTEMAS OPERATIVOS, IDENTIDAD CLOUD Y NOTIFICACIONES PUSH
 ! ------------------------------------------------------------------
 
 ! --- Microsoft, Windows y Azure AD identidad, SSO y actualizaciones del sistema ---
-! [EX.HYB] Microsoft Web UI / UHF (Encabezados de navegación, menús de cuenta y estilos web; métricas de interfaz acopladas)
-@@/^(uhf|wcpstatic)\.microsoft\.com$/
-@@/^geo(ver)?\.prod\.do\.dsp\.mp\.microsoft\.com$/
-! [EX.HYB] Windows Settings & Push (Configuración dinámica del sistema, Windows Update y notificaciones WNS; telemetría acoplada)
+@@|uhf.microsoft.com^
+@@|wcpstatic.microsoft.com^
+@@|geo.prod.do.dsp.mp.microsoft.com^
+@@|geover.prod.do.dsp.mp.microsoft.com^
 @@|settings-win.data.microsoft.com^
-! [EX.HYB] Microsoft Edge / Teams / Office ECS (Configuración remota y parámetros de arranque; telemetría de experimentación acoplada)
 @@|config.edge.skype.com^
-! [EX.HYB] Microsoft Redirects / Live (Redirección esencial de autenticación OAuth/MSA y soporte en Windows/Office; telemetría acoplada)
 @@|g.live.com^
 
 ! --- Notificaciones Push Multiplataforma entrega de mensajes en tiempo real ---
-@@/^(fcmtoken|firebaseinstallations|notifications-ueeshp-pa)\.googleapis\.com$/
+@@|firebaseinstallations.googleapis.com^
 @@||push.apple.com^
-@@/^([a-z0-9-]+\.)?wns\.windows\.com$/
+@@||wns.windows.com^
 @@|push.services.mozilla.com^
-! [EX.HYB] Samsung Push Service (Enrutamiento GLD, entrega push Galaxy; telemetría de registro acoplada)
-@@/^(gld\.push\.samsungosp|sdk\.pushmessage\.samsung)\.com$/
-! [EX.HYB] OneSignal Push API (Registro de dispositivos y entrega de notificaciones push en apps de terceros; telemetría acoplada)
+@@|sdk.pushmessage.samsung.com^
+@@|gld.push.samsungosp.com^
 @@|api.onesignal.com^
 @@|shortintl.push.heytapmobile.com^
 
 ! --- Ecosistema Apple (iCloud, iOS, macOS) sincronización, actualizaciones y localización ---
-! [EX.HYB] Apple Location Services (Geolocalización asistida Wi-Fi/GPS; telemetría de celdas y puntos de acceso)
-@@/^(gs-loc\.(apple\.com|ls-apple\.com\.akadns\.net)|gsp[0-9]+-ssl\.apple\.com)$/
-! [EX.HYB] Apple CoreLocation (Efemérides y asistencia de ubicación; métricas de posicionamiento acopladas)
-@@/^(cl[1-5]|gspe[0-9]+-ssl\.ls)\.apple\.com$/
-@@/^((albert|gdmf|mesu)\.apple\.com|(cstat|updates(-http)?)\.cdn-apple\.com)$/
-@@/^lcdn-locator(\.apple\.com|(-[a-z0-9]+)?\.apple\.com\.akadns\.net)$/
-! [EX.HYB] Apple Software Updates & AirPlay (Restauración OS, XProtect y AirPlay; reportes OTA acoplados)
+@@|gs-loc.apple.com^
+@@/^gsp[0-9]{1,2}-ssl\.apple\.com$/
+@@|gs-loc.ls-apple.com.akadns.net^
+@@/^cl[1-5]\.apple\.com$/
+@@/^gspe[0-9]{1,2}-ssl\.ls\.apple\.com$/
+@@|albert.apple.com^
+@@|gdmf.apple.com^
+@@|mesu.apple.com^
+@@|updates-http.cdn-apple.com^
+@@|updates.cdn-apple.com^
 @@|xp.apple.com^
 
 ! --- Ecosistema Google y Android servicios core, ubicación y búsqueda ---
-! [EX.HYB] Google Play Services Location & Find My Device (Ubicación semántica y rastreo de dispositivo; telemetría de lugares acoplada)
-@@/^(findmydevice|semanticlocation|spot)-pa\.googleapis\.com$/
+@@|findmydevice-pa.googleapis.com^
+@@|semanticlocation-pa.googleapis.com^
+@@|spot-pa.googleapis.com^
 @@|supl.google.com^
-@@/^(nts|path[1-3])\.xtracloud\.net$/
-@@/^t[1-3]\.gstatic\.com$/
-! [EX.HYB] Google Audit Recording (Registro obligatorio de consentimiento para Google Wallet y Find Hub; telemetría acoplada)
+@@|nts.xtracloud.net^
+@@/^path[1-3]\.xtracloud\.net$/
 @@|auditrecording-pa.googleapis.com^
 
 ! --- Ecosistemas Móviles Android (Motorola, OPPO, Samsung, Xiaomi, Huawei) ---
-! [EX.HYB] OPPO / OnePlus / Realme ColorOS (Comprobación de conectividad y portales cautivos Wi-Fi; telemetría acoplada)
-@@/^conn-service-(us|eu|sg)-0[45]\.allawnos\.com$/
-! [EX.HYB] OPPO / OnePlus / Realme OTA & COTA (Actualizaciones de sistema y perfiles de operador ColorOS/OxygenOS; telemetría acoplada)
-@@/^(ota\.coloros\.com|(cota-service-sg|sau-server-(sg|eu|us|in))\.allawnos\.com)$/
-! [EX.HYB] Xiaomi Cloud & Find Device (Sincronización de cuenta Mi Cloud, galería y rastreo de dispositivo; telemetría acoplada)
-@@/^(api(\.g)?|((us|g)\.)?(find\.?api|galleryapi|statusapi))\.micloud\.xiaomi\.net$/
-! [EX.HYB] Xiaomi Device Auth & IoT (Registro de hardware, emisión de serviceToken y vinculación Xiaomi Home; telemetría acoplada)
+@@|conn-service-eu-04.allawnos.com^
+@@|conn-service-eu-05.allawnos.com^
+@@|conn-service-sg-04.allawnos.com^
+@@|conn-service-sg-05.allawnos.com^
+@@|conn-service-us-04.allawnos.com^
+@@|conn-service-us-05.allawnos.com^
+@@|cota-service-sg.allawnos.com^
+@@|sau-server-eu.allawnos.com^
+@@|sau-server-in.allawnos.com^
+@@|sau-server-sg.allawnos.com^
+@@|sau-server-us.allawnos.com^
+@@|ota.coloros.com^
+@@|find.api.micloud.xiaomi.net^
+@@|g.find.api.micloud.xiaomi.net^
+@@|us.find.api.micloud.xiaomi.net^
 @@|api.device.xiaomi.net^
-! [EX.HYB] Xiaomi GetApps (Tienda oficial de aplicaciones y actualizaciones de sistema Xiaomi; métricas de uso acopladas)
-@@/^(eu\.|sg\.)?global\.market\.xiaomi\.com$/
-! [EX.HYB] Xiaomi Push Service / MiPush (Enrutamiento, registro y entrega de notificaciones push en MIUI/HyperOS; telemetría acoplada)
-@@/^((resolver\.msg(\.global)?|(sg\.)?app\.chat\.global)\.xiaomi\.net|register\.xmpush(\.global)?\.xiaomi\.com)$/
-! [EX.HYB] Xiaomi Security / Antivirus (Actualizaciones de firmas y definiciones de seguridad MIUI/HyperOS; telemetría acoplada)
+@@|eu.global.market.xiaomi.com^
+@@|global.market.xiaomi.com^
+@@|sg.global.market.xiaomi.com^
+@@|register.xmpush.global.xiaomi.com^
+@@|register.xmpush.xiaomi.com^
+@@|app.chat.global.xiaomi.net^
+@@|resolver.msg.global.xiaomi.net^
+@@|resolver.msg.xiaomi.net^
+@@|sg.app.chat.global.xiaomi.net^
 @@|api.sec.intl.miui.com^
-! [EX.HYB] Huawei Mobile Services / GRS (Enrutamiento regional y push HMS Core; telemetría acoplada)
-@@/^grs\.(dbankcloud\.(asia|cn|com|eu|ru)|platform\.dbankcloud\.(asia|cn|com|eu))$/
+@@|grs.dbankcloud.asia^
+@@|grs.dbankcloud.cn^
+@@|grs.dbankcloud.com^
+@@|grs.dbankcloud.eu^
+@@|grs.dbankcloud.ru^
+@@|grs.platform.dbankcloud.asia^
+@@|grs.platform.dbankcloud.cn^
+@@|grs.platform.dbankcloud.com^
+@@|grs.platform.dbankcloud.eu^
 
 
 ! [CAT:4] SERVICIOS FINANCIEROS, BANCA Y COMERCIO TRANSACCIONAL
@@ -131,34 +136,30 @@
 
 ! --- Autenticación 3D Secure (3DS) y Prevención de Fraude validación transaccional ---
 @@||cardinalcommerce.com^
-! [EX.HYB] Forter Fraud Prevention (Validación antifraude y aprobación de pagos en checkout; perfilado de dispositivo acoplado)
-@@/^((api|cdn[0369])\.forter\.com|[a-f0-9]+\.cdn4\.forter\.com)$/
-! [EX.HYB] LexisNexis ThreatMetrix (Evaluación de riesgo transaccional en banca y pagos; fingerprinting acoplado)
-@@/^h(64)?\.online-metrix\.net$/
-! [EX.HYB] Riskified Checkout Protection (Prevención de fraude y autorización de compras en e-commerce; telemetría de sesión acoplada)
-@@/^(beacon|img)\.riskified\.com$/
-! [EX.HYB] Sift Digital Trust & Safety (Detección de fraude en tiempo real para logins y pagos; telemetría de eventos acoplada)
+@@|api.forter.com^
+@@|cdn0.forter.com^
+@@|cdn3.forter.com^
+@@|cdn6.forter.com^
+@@|cdn9.forter.com^
+@@||cdn4.forter.com^
+@@|h.online-metrix.net^
+@@|h64.online-metrix.net^
+@@|beacon.riskified.com^
+@@|img.riskified.com^
 @@|api.sift.com^
-! [EX.HYB] Signifyd Fraud Protection (Validación antifraude y perfilado de dispositivo en checkout; telemetría de sesión acoplada)
-@@/^(dp|imgs)\.signifyd\.com$/
-! [EX.HYB] BioCatch BanCoppel (Biometría conductual y prevención de fraude bancario; telemetría de sesión acoplada)
+@@|dp.signifyd.com^
+@@|imgs.signifyd.com^
 @@|wup-biocatch-app.bancoppel.com^
-! [EX.HYB] Incognia Fraud Prevention (Inteligencia de riesgo e integridad de dispositivo/ubicación en banca y delivery; fingerprinting acoplado)
 @@|service4.us.incognia.com^
 
 ! --- Pasarelas de Pago y Billeteras Digitales ---
-! [EX.HYB] PayPal Mobile Auth (Validación de sesión y prevención de bucles 2FA en app; telemetría antifraude acoplada)
-@@|b.stats.paypal.com^
-! [EX.HYB] Stripe Radar & Stripe.js (Evaluación antifraude, validación PCI-DSS y 3D Secure en pagos; telemetría acoplada)
-@@/^(m\.stripe\.(com|network)|q\.stripe\.com)$/
+@@|m.stripe.com^
+@@|m.stripe.network^
 
 ! --- Comercio Electrónico Transaccional plataformas de compra y checkout ---
-! [EX.HYB] Amazon Shopping App (Carga de fichas y resultados en enlaces directos; nodo híbrido de intercambio publicitario AAX)
 @@|aax-us-east-retail-direct.amazon.com^
-! [EX.HYB] VTEX IO Commerce CDN (Activos de interfaz y scripts de checkout en tiendas minoristas; rutas de rastreo acopladas)
 @@|io.vtex.com.br^
 @@|img.alicdn.com^
-! [EX.HYB] Alibaba / AliExpress Session & Anti-Fraud (Identificador UTDID/AUDID para carga de pedidos y sesión; telemetría acoplada)
 @@|audid-api.taobao.com^
 
 
@@ -169,8 +170,7 @@
 @@|licensing.bitmovin.com^
 @@|entitlements.jwplayer.com^
 
-! --- YouTube, Twitch y Streaming de Audio (Spotify) ---
-! [EX.HYB] YouTube Watch History (Sincronización de progreso e historial de reproducción; telemetría de estadísticas acoplada)
+! --- YouTube, Twitch y Streaming de Audio ---
 @@|s.youtube.com^
 @@|graphql.api.dailymotion.com^
 
@@ -183,10 +183,11 @@
 
 ! --- Redes Sociales y Contenido Multimedia ---
 @@|gateway.instagram.com^
-! [EX.HYB] Instagram App & Graph API (Feed, historias, DMs, login OAuth y respaldo de API; telemetría y anuncios acoplados)
-@@/^(graph(-fallback)?|i)\.instagram\.com$/
+@@|graph.instagram.com^
+@@|i.instagram.com^
 @@|api.snapkit.com^
-@@/^(ton|video)\.twimg\.com$/
+@@|ton.twimg.com^
+@@|video.twimg.com^
 @@|p16-capcut-sign-sg.ibyteimg.com^
 @@|tt-gecko-sg.capcutapi.com^
 
@@ -196,8 +197,6 @@
 
 ! --- Plataformas, Publishers y Servicios Multijugador ---
 @@|dl.listdl.com^
-! [EX.HYB] Quago Behavioral Security (Validación de integridad y biometría conductual anti-bot en juegos móviles; telemetría de sensores acoplada)
-@@|api.quago.io^
 
 ! --- Descargas y Distribución de Archivos ---
 @@|download1346.mediafire.com^
@@ -208,30 +207,28 @@
 
 ! --- Ecosistema Samsung Smart TV (Tizen) y SmartThings ---
 @@|sso.internetat.tv^
-! [EX.HYB] Samsung Smart TV / TV Plus Assets (Iconos de apps y carátulas de canales Tizen; nodo CloudFront incluido en listas agresivas)
 @@|d1oxlq5h9kq8q5.cloudfront.net^
-! [EX.HYB] Samsung One Service Backend / OSB (Arranque de Smart Hub, catálogo de apps y autenticación Tizen; telemetría acoplada)
-@@/^osb(-(apps|auth))?(-(ussvc|eusvc|krsvc))?(-v[12])?\.samsungqbe\.com$/
-@@/^otnprd([89]|1[01])\.samsungcloudsolution\.net$/
+@@|osb.samsungqbe.com^
+@@|osb-v2.samsungqbe.com^
+@@|osb-ussvc.samsungqbe.com^
+@@|osb-apps.samsungqbe.com^
+@@|osb-apps-v2.samsungqbe.com^
 @@|time.samsungcloudsolution.com^
-! [EX.HYB] Samsung Cloud Solution Bootstrap, CDN & OEM (Conectividad de red, paquetes de sistema y políticas de Smart Hub; telemetría y Query Storms)
-@@/^(cdn|lcprd1|oempprd)\.samsungcloudsolution\.net$/
-! [EX.HYB] Samsung Cloud Solution CDN .com (Validación de conectividad check.xml y descargas de firmware Tizen; telemetría y Query Storms)
+@@|lcprd1.samsungcloudsolution.net^
 @@|cdn.samsungcloudsolution.com^
 
 ! --- Ecosistema LG Smart TV (webOS) y ThinQ ---
-! [EX.HYB] LG Content Store Assets (Iconos, carátulas y acuerdos EULA de apps en webOS; incluido en listas agresivas de Smart TV)
-@@/^(aic-|qt2-)?ngfts\.lge\.com$/
-! [EX.HYB] LG Service Delivery Platform / SDP (Sincronización de reloj tras arranque en frío y catálogo LG Content Store; telemetría acoplada)
-@@/^(mx(\.ibs)?|us|ngfts|aic-gfts)\.nextlgsdp\.com$/
-@@|lge-static.ottera.tv^
+@@|ngfts.lge.com^
+@@|aic-ngfts.lge.com^
+@@|aic-gfts.nextlgsdp.com^
+@@|mx.nextlgsdp.com^
+@@|ngfts.nextlgsdp.com^
+@@|us.nextlgsdp.com^
 
 ! --- IoT, Control Universal y Canales FAST ---
-@@|idm.iot.mi.com^
-@@|reverselookup.quicksetcloud.com^
-! [EX.HYB] Pluto TV HLS Stitcher (Ensamblaje y entrega de manifiestos de video en vivo; inserción de anuncios SSAI acoplada)
-@@/^(stitcher(-ipv4)?|cfd-v4-service-channel-stitcher-[a-z0-9-]+\.prd)\.pluto\.tv$/
-! [EX.HYB] Pluto TV Multi-CDN (Entrega de flujos de video HLS/DRM; publicidad SSAI acoplada)
+@@|stitcher.pluto.tv^
+@@|stitcher-ipv4.pluto.tv^
+@@/^cfd-v4-service-channel-stitcher-[a-z0-9-]+\.prd\.pluto\.tv$/
 @@|mcdn-01.plutotv.net^
 
 
@@ -239,5 +236,6 @@
 ! ----------------------------------------------
 
 ! --- Verificación de IP Pública ---
-! [EX.HYB] IP Discovery Services (Detección de IPv4 pública acotada exclusivamente a localhost; perfilado de red acoplado)
-@@/^(api\.ipify\.org|ipv4\.icanhazip\.com|ifconfig\.me)$/$client=127.0.0.1
+@@|api.ipify.org^$client=127.0.0.1
+@@|ipv4.icanhazip.com^$client=127.0.0.1
+@@|ifconfig.me^$client=127.0.0.1
