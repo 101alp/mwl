@@ -1,6 +1,9 @@
 ! Título: Aegis Lumina
 ! --------------------
-! [DESCRIPCIÓN] Lista blanca quirúrgica de alta precisión diseñada para mitigar falsos positivos en servicios e infraestructura crítica causados por filtros de rastreo, telemetría y publicidad. Auditada bajo un modelo de Confianza Cero (Default-Deny), dependencia funcional estricta y reglas de coincidencia exacta para preservar la privacidad sin comprometer la operatividad de la red.
+! [DESCRIPCIÓN] Lista blanca quirúrgica de alta precisión diseñada para mitigar falsos positivos en servicios e
+!               infraestructura crítica causados por filtros de rastreo, telemetría y publicidad. Auditada bajo
+!               un modelo de Confianza Cero (Default-Deny), dependencia funcional estricta y reglas de igualdad
+!               exacta para preservar la privacidad sin comprometer la operatividad de la red.
 !
 !
 ! [CAT:1] CONECTIVIDAD CORE, SINCRONIZACION DE TIEMPO Y PORTALES CAUTIVOS
