@@ -9,11 +9,8 @@
 ! [CAT:1] CONECTIVIDAD CORE, SINCRONIZACION DE TIEMPO Y PORTALES CAUTIVOS
 ! -----------------------------------------------------------------------
 ! --- Sincronización Temporal (NTP) y STUN validación de reloj y NAT traversal ---
-@@|time.apple.com^
-@@|time.google.com^
 @@|time.izatcloud.net^
 @@|time.xtracloud.net^
-@@|time.windows.com^
 @@|stun.l.google.com^
 ! --- Portales Cautivos y Validación de Red (NCSI) detección de acceso a internet en sistemas operativos ---
 @@|connect.rom.miui.com^
@@ -43,6 +40,9 @@
 @@|mobile-data.onetrust.io^
 @@|api.usercentrics.eu^
 @@|app.usercentrics.eu^
+@@|aggregator.service.usercentrics.eu^
+@@|consent-api.service.consent.usercentrics.eu^
+@@|fundingchoicesmessages.google.com^
 !
 !
 ! [CAT:3] SISTEMAS OPERATIVOS, IDENTIDAD CLOUD Y NOTIFICACIONES PUSH
@@ -54,7 +54,6 @@
 @@|geover.prod.do.dsp.mp.microsoft.com^
 @@|settings-win.data.microsoft.com^
 @@|config.edge.skype.com^
-@@|g.live.com^
 @@|inference.location.live.net^
 ! --- Notificaciones Push Multiplataforma entrega de mensajes en tiempo real ---
 @@|firebaseinstallations.googleapis.com^
@@ -75,12 +74,6 @@
 @@|cl3.apple.com^
 @@|cl4.apple.com^
 @@|cl5.apple.com^
-@@/^gspe[0-9]{1,2}-ssl\.ls\.apple\.com$/
-@@|albert.apple.com^
-@@|gdmf.apple.com^
-@@|mesu.apple.com^
-@@|updates-http.cdn-apple.com^
-@@|updates.cdn-apple.com^
 @@|xp.apple.com^
 ! --- Ecosistema Google y Android servicios core, ubicación y búsqueda ---
 @@|findmydevice-pa.googleapis.com^
@@ -93,6 +86,7 @@
 @@|path2.xtracloud.net^
 @@|path3.xtracloud.net^
 @@|auditrecording-pa.googleapis.com^
+@@|nwsalert.onelouder.com^
 ! --- Ecosistemas Móviles Android (Motorola, OPPO, Samsung, Xiaomi, Huawei) ---
 @@|conn-service-eu-04.allawnos.com^
 @@|conn-service-eu-05.allawnos.com^
@@ -105,7 +99,6 @@
 @@|sau-server-in.allawnos.com^
 @@|sau-server-sg.allawnos.com^
 @@|sau-server-us.allawnos.com^
-@@|ota.coloros.com^
 @@|findapi.micloud.xiaomi.net^
 @@|find.api.micloud.xiaomi.net^
 @@|g.find.api.micloud.xiaomi.net^
@@ -129,10 +122,6 @@
 @@|grs.dbankcloud.com^
 @@|grs.dbankcloud.eu^
 @@|grs.dbankcloud.ru^
-@@|grs.platform.dbankcloud.asia^
-@@|grs.platform.dbankcloud.cn^
-@@|grs.platform.dbankcloud.com^
-@@|grs.platform.dbankcloud.eu^
 ! --- Feature Flags y Configuración Remota de Aplicaciones ---
 @@|statsigapi.net^
 !
@@ -159,11 +148,11 @@
 ! --- Pasarelas de Pago y Billeteras Digitales ---
 @@|m.stripe.com^
 @@|m.stripe.network^
+@@|js.memberful.com^
 ! --- Comercio Electrónico Transaccional plataformas de compra y checkout ---
 @@|aax-us-east-retail-direct.amazon.com^
 @@|unagi-na.amazon.com^
 @@|io.vtex.com.br^
-@@|img.alicdn.com^
 @@|audid-api.taobao.com^
 !
 !
@@ -186,14 +175,18 @@
 ! --- Redes Sociales y Contenido Multimedia ---
 @@|gateway.instagram.com^
 @@|graph.instagram.com^
-@@|i.instagram.com^
+@@|graph-fallback.instagram.com^
 @@|api.snapkit.com^
 @@|ton.twimg.com^
-@@|video.twimg.com^
 @@|p16-capcut-sign-sg.ibyteimg.com^
 @@|tt-gecko-sg.capcutapi.com^
 @@|tnc-boot.tiktokv.com^
 @@|tnc0-normal-alisg.tiktokv.com^
+@@|frontier.tiktokv.com^
+@@|mssdk19-normal-alisg.tiktokv.com^
+@@|mssdk22-normal-alisg.tiktokv.com^
+@@|oec19-normal-alisg.tiktokv.com^
+@@|oec22-normal-alisg.tiktokv.com^
 !
 !
 ! [CAT:7] GAMING Y ECOSISTEMAS DE ENTRETENIMIENTO INTERACTIVO
@@ -215,23 +208,19 @@
 @@|osb-ussvc.samsungqbe.com^
 @@|osb-ussvc-v2.samsungqbe.com^
 @@|osb-auth-ussvc-v2.samsungqbe.com^
+@@|osb-auth-v2.samsungqbe.com^
 @@|osb-apps.samsungqbe.com^
 @@|osb-apps-v2.samsungqbe.com^
 @@|time.samsungcloudsolution.com^
 @@|lcprd1.samsungcloudsolution.net^
 @@|cdn.samsungcloudsolution.com^
 ! --- Ecosistema LG Smart TV (webOS) y ThinQ ---
-@@|ngfts.lge.com^
 @@|aic-ngfts.lge.com^
 @@|aic-gfts.nextlgsdp.com^
 @@|mx.nextlgsdp.com^
+@@|mx.ibs.nextlgsdp.com^
 @@|ngfts.nextlgsdp.com^
 @@|us.nextlgsdp.com^
-! --- IoT, Control Universal y Canales FAST ---
-@@|stitcher.pluto.tv^
-@@|stitcher-ipv4.pluto.tv^
-@@/^cfd-v4-service-channel-stitcher-[a-z0-9-]+\.prd\.pluto\.tv$/
-@@|mcdn-01.plutotv.net^
 !
 !
 ! [CAT:9] DIAGNOSTICO DE RED Y OVERRIDES LOCALES
