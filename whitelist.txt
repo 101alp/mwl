@@ -41,8 +41,6 @@
 @@|api.usercentrics.eu^
 @@|app.usercentrics.eu^
 @@|aggregator.service.usercentrics.eu^
-@@|consent-api.service.consent.usercentrics.eu^
-@@|fundingchoicesmessages.google.com^
 !
 !
 ! [CAT:3] SISTEMAS OPERATIVOS, IDENTIDAD CLOUD Y NOTIFICACIONES PUSH
@@ -52,7 +50,6 @@
 @@|wcpstatic.microsoft.com^
 @@|geo.prod.do.dsp.mp.microsoft.com^
 @@|geover.prod.do.dsp.mp.microsoft.com^
-@@|settings-win.data.microsoft.com^
 @@|config.edge.skype.com^
 @@|inference.location.live.net^
 ! --- Notificaciones Push Multiplataforma entrega de mensajes en tiempo real ---
@@ -74,11 +71,8 @@
 @@|cl3.apple.com^
 @@|cl4.apple.com^
 @@|cl5.apple.com^
-@@|xp.apple.com^
 ! --- Ecosistema Google y Android servicios core, ubicación y búsqueda ---
 @@|findmydevice-pa.googleapis.com^
-@@|geomobileservices-pa.googleapis.com^
-@@|semanticlocation-pa.googleapis.com^
 @@|spot-pa.googleapis.com^
 @@|supl.google.com^
 @@|nts.xtracloud.net^
@@ -86,7 +80,6 @@
 @@|path2.xtracloud.net^
 @@|path3.xtracloud.net^
 @@|auditrecording-pa.googleapis.com^
-@@|nwsalert.onelouder.com^
 ! --- Ecosistemas Móviles Android (Motorola, OPPO, Samsung, Xiaomi, Huawei) ---
 @@|conn-service-eu-04.allawnos.com^
 @@|conn-service-eu-05.allawnos.com^
@@ -144,13 +137,14 @@
 @@|dp.signifyd.com^
 @@|imgs.signifyd.com^
 @@|wup-biocatch-app.bancoppel.com^
+@@|content22.bancanet.banamex.com^
 @@|service4.us.incognia.com^
 ! --- Pasarelas de Pago y Billeteras Digitales ---
+@@|api-cf.affirm.com^
 @@|m.stripe.com^
 @@|m.stripe.network^
 @@|js.memberful.com^
 ! --- Comercio Electrónico Transaccional plataformas de compra y checkout ---
-@@|aax-us-east-retail-direct.amazon.com^
 @@|unagi-na.amazon.com^
 @@|io.vtex.com.br^
 @@|audid-api.taobao.com^
@@ -166,8 +160,6 @@
 @@|nrdp25.logs.netflix.com^
 @@|s.youtube.com^
 @@|graphql.api.dailymotion.com^
-! --- Activos Web y Tipografías entrega de fuentes web legítimas ---
-@@|use.typekit.net^
 !
 !
 ! [CAT:6] COMUNICACION INTERPERSONAL Y REDES SOCIALES
@@ -191,8 +183,6 @@
 !
 ! [CAT:7] GAMING Y ECOSISTEMAS DE ENTRETENIMIENTO INTERACTIVO
 ! -----------------------------------------------------------
-! --- Plataformas, Publishers y Servicios Multijugador ---
-@@|dl.listdl.com^
 ! --- Descargas y Distribución de Archivos ---
 @@|download1346.mediafire.com^
 !
