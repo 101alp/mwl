@@ -34,7 +34,8 @@
 @@|b.px-cdn.net^
 @@|client.px-cloud.net^
 @@|collector.px-cloud.net^
-@@/^collector-px[a-z0-9]+\.px-cloud\.net$/
+@@|tzm.px-cloud.net^
+@@/^collector-[a-z0-9-]+\.px-cloud\.net$/
 @@|cdn.cookielaw.org^
 @@|geolocation.onetrust.com^
 @@|mobile-data.onetrust.io^
@@ -52,8 +53,11 @@
 @@|geover.prod.do.dsp.mp.microsoft.com^
 @@|config.edge.skype.com^
 @@|inference.location.live.net^
+@@||livefilestore.com^
 ! --- Notificaciones Push Multiplataforma entrega de mensajes en tiempo real ---
+@@|fcm.googleapis.com^
 @@|firebaseinstallations.googleapis.com^
+@@|mqtt-mini.facebook.com^
 @@||push.apple.com^
 @@||wns.windows.com^
 @@|push.services.mozilla.com^
@@ -129,7 +133,9 @@
 @@|cdn4.forter.com^
 @@|cdn6.forter.com^
 @@|cdn9.forter.com^
+@@|aa.online-metrix.net^
 @@|h.online-metrix.net^
+@@|h-sdk.online-metrix.net^
 @@|h64.online-metrix.net^
 @@|beacon.riskified.com^
 @@|img.riskified.com^
@@ -138,13 +144,18 @@
 @@|imgs.signifyd.com^
 @@|wup-biocatch-app.bancoppel.com^
 @@|content22.bancanet.banamex.com^
+@@|cdnbc-logs.hsbc.com.mx^
+@@|cdnbc-wup.hsbc.com.mx^
+@@|cdntm.hsbc.com.mx^
 @@|service4.us.incognia.com^
 ! --- Pasarelas de Pago y Billeteras Digitales ---
 @@|api-cf.affirm.com^
+@@|b.stats.paypal.com^
 @@|m.stripe.com^
 @@|m.stripe.network^
 @@|js.memberful.com^
 ! --- Comercio Electrónico Transaccional plataformas de compra y checkout ---
+@@|unagi.amazon.com^
 @@|unagi-na.amazon.com^
 @@|io.vtex.com.br^
 @@|audid-api.taobao.com^
@@ -156,6 +167,14 @@
 @@|licensing.bitmovin.com^
 @@|entitlements.jwplayer.com^
 ! --- YouTube, Netflix, Twitch y Streaming de Audio ---
+@@||aiv-cdn.net^
+@@||pv-cdn.net^
+@@|api.us-east-1.aiv-delivery.net^
+@@|global.telemetry.insights.video.a2z.com^
+@@|cws.conviva.com^
+@@|cws-us-east-1.conviva.com^
+@@||googlevideo.com^
+@@|ichnaea-web.netflix.com^
 @@|logs.netflix.com^
 @@|nrdp25.logs.netflix.com^
 @@|s.youtube.com^
@@ -183,8 +202,10 @@
 !
 ! [CAT:7] GAMING Y ECOSISTEMAS DE ENTRETENIMIENTO INTERACTIVO
 ! -----------------------------------------------------------
+! --- Consolas y Plataformas de Juego ---
+@@|nsx-e.np.dl.playstation.net^
 ! --- Descargas y Distribución de Archivos ---
-@@|download1346.mediafire.com^
+@@/^download[0-9]{1,5}\.mediafire\.com$/
 !
 !
 ! [CAT:8] HARDWARE ESPECIALIZADO, SMART TV E IOT
@@ -204,9 +225,12 @@
 @@|osb-tnc-v2-appsacc.samsungqbe.com^
 @@|time.samsungcloudsolution.com^
 @@|lcprd1.samsungcloudsolution.net^
+@@|otnprd10.samsungcloudsolution.net^
 @@|cdn.samsungcloudsolution.com^
 ! --- Ecosistema LG Smart TV (webOS) y ThinQ ---
+@@|us.ibs.lgappstv.com^
 @@|aic-ngfts.lge.com^
+@@|qt2-ngfts.lge.com^
 @@|aic-gfts.nextlgsdp.com^
 @@|mx.nextlgsdp.com^
 @@|mx.ibs.nextlgsdp.com^
