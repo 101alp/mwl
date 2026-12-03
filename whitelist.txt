@@ -201,6 +201,7 @@
 @@|osb-auth-v2.samsungqbe.com^
 @@|osb-apps.samsungqbe.com^
 @@|osb-apps-v2.samsungqbe.com^
+@@|osb-tnc-v2-appsacc.samsungqbe.com^
 @@|time.samsungcloudsolution.com^
 @@|lcprd1.samsungcloudsolution.net^
 @@|cdn.samsungcloudsolution.com^
