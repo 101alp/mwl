@@ -1,15 +1,14 @@
 ! [TÍTULO]      Aegis Lumina
-! --------------------------------------------------------------------------
-!
+! --------------------------
 ! [DESCRIPCIÓN] Lista blanca DNS bajo política Default-Deny para mitigar
 !               falsos positivos en servicios críticos sin comprometer la
 !               privacidad.
-!
+! -----------------------------------------------------------------------
 ! [POLÍTICA]    Exclusión estricta por dependencia funcional verificada
 !               (auth, pagos, push, DRM, OCSP/CRL). Prioridad de coincidencia
 !               exacta (@@|dominio^) sobre comodines para contener superficie
 !               de fuga.
-!
+! ---------------------------------------------------------------------------
 ! [TAXONOMÍA]   Agrupación por dominio funcional y ordenamiento alfabético
 !               por eTLD+1 (dominio registrable) con desempate léxico por
 !               subdominio.
