@@ -1,5 +1,6 @@
 ! [TÍTULO]      Aegis Lumina
 ! --------------------------------------------------------------------------
+!
 ! [DESCRIPCIÓN] Lista blanca DNS bajo política Default-Deny para mitigar
 !               falsos positivos en servicios críticos sin comprometer la
 !               privacidad.
