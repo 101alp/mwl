@@ -1,33 +1,46 @@
-! Título: Aegis Lumina
-! --------------------
-! [DESCRIPCIÓN] Lista blanca quirúrgica de alta precisión diseñada para mitigar falsos positivos en servicios e
-!               infraestructura crítica causados por filtros de rastreo, telemetría y publicidad. Auditada bajo
-!               un modelo de Confianza Cero (Default-Deny), dependencia funcional estricta y reglas de igualdad
-!               exacta para preservar la privacidad sin comprometer la operatividad de la red.
+! [TÍTULO]      Aegis Lumina
+! --------------------------------------------------------------------------
+! [DESCRIPCIÓN] Lista blanca DNS bajo política Default-Deny para mitigar
+!               falsos positivos en servicios críticos sin comprometer la
+!               privacidad.
 !
+! [POLÍTICA]    Exclusión estricta por dependencia funcional verificada
+!               (auth, pagos, push, DRM, OCSP/CRL). Prioridad de coincidencia
+!               exacta (@@|dominio^) sobre comodines para contener superficie
+!               de fuga.
 !
+! [TAXONOMÍA]   Agrupación por dominio funcional y ordenamiento alfabético
+!               por eTLD+1 (dominio registrable) con desempate léxico por
+!               subdominio.
+
+
 ! [CAT:1] CONECTIVIDAD CORE, SINCRONIZACION DE TIEMPO Y PORTALES CAUTIVOS
 ! -----------------------------------------------------------------------
-! --- Sincronización Temporal (NTP) y STUN validación de reloj y NAT traversal ---
-@@|time.izatcloud.net^
-@@|time.xtracloud.net^
+! --- Sincronización Temporal (NTP), STUN y Portales Cautivos (NCSI) ---
 @@|stun.l.google.com^
-! --- Portales Cautivos y Validación de Red (NCSI) detección de acceso a internet en sistemas operativos ---
+@@|time.izatcloud.net^
 @@|connect.rom.miui.com^
-!
-!
+@@|time.xtracloud.net^
+
+
 ! [CAT:2] SEGURIDAD CRIPTOGRAFICA, CERTIFICADOS Y VALIDACION ANTI-BOT
 ! -------------------------------------------------------------------
-! --- Navegación Segura (Safe Browsing) protección antiphishing y malware en navegadores ---
+! --- Navegación Segura (Safe Browsing) ---
+@@|proxy.safebrowsing.apple^
+@@|token.safebrowsing.apple^
+@@|ohttp-relay-safebrowsing-android.google.fastly-edge.com^
+@@|ohttp-relay-safebrowsing-chrome.google.fastly-edge.com^
 @@|android-safebrowsing.google.com^
 @@|safebrowsing.google.com^
 @@|safebrowsing.googleapis.com^
-@@|ohttp-relay-safebrowsing-android.google.fastly-edge.com^
-@@|ohttp-relay-safebrowsing-chrome.google.fastly-edge.com^
-@@|proxy.safebrowsing.apple^
-@@|token.safebrowsing.apple^
-! --- Sistemas Anti-Bot, CAPTCHA y Gestión de Consentimiento ---
+
+! --- Anti-Bot, RASP y Gestión de Consentimiento (CMP) ---
+@@|cdn.cookielaw.org^
 @@|api-js.datadome.co^
+@@|6d27632d65d34400.threatcast.guardsquare.com^
+@@|geolocation.onetrust.com^
+@@|privacyportal.onetrust.com^
+@@|mobile-data.onetrust.io^
 @@|client.perimeterx.net^
 @@|collector.perimeterx.net^
 @@/^collector-px[a-z0-9]+\.perimeterx\.net$/
@@ -36,55 +49,56 @@
 @@|collector.px-cloud.net^
 @@|tzm.px-cloud.net^
 @@/^collector-[a-z0-9-]+\.px-cloud\.net$/
-@@|cdn.cookielaw.org^
-@@|geolocation.onetrust.com^
-@@|mobile-data.onetrust.io^
+@@|aggregator.service.usercentrics.eu^
 @@|api.usercentrics.eu^
 @@|app.usercentrics.eu^
-@@|aggregator.service.usercentrics.eu^
-!
-!
+@@|consent-api.service.consent.usercentrics.eu^
+
+
 ! [CAT:3] SISTEMAS OPERATIVOS, IDENTIDAD CLOUD Y NOTIFICACIONES PUSH
 ! ------------------------------------------------------------------
-! --- Microsoft, Windows y Azure AD identidad, SSO y actualizaciones del sistema ---
-@@|uhf.microsoft.com^
-@@|wcpstatic.microsoft.com^
-@@|geo.prod.do.dsp.mp.microsoft.com^
-@@|geover.prod.do.dsp.mp.microsoft.com^
-@@|config.edge.skype.com^
+! --- Microsoft, Windows y Azure AD ---
 @@|inference.location.live.net^
 @@||livefilestore.com^
-! --- Notificaciones Push Multiplataforma entrega de mensajes en tiempo real ---
+@@|geo.prod.do.dsp.mp.microsoft.com^
+@@|geover.prod.do.dsp.mp.microsoft.com^
+@@|uhf.microsoft.com^
+@@|wcpstatic.microsoft.com^
+@@|config.edge.skype.com^
+
+! --- Notificaciones Push Multiplataforma ---
+@@||push.apple.com^
+@@|mqtt-mini.facebook.com^
 @@|fcm.googleapis.com^
 @@|firebaseinstallations.googleapis.com^
-@@|mqtt-mini.facebook.com^
-@@||push.apple.com^
-@@||wns.windows.com^
+@@|shortintl.push.heytapmobile.com^
+@@|mc3qh67ltyyw2cr-w7r169gr6nk8.device.marketingcloudapis.com^
 @@|push.services.mozilla.com^
+@@|api.onesignal.com^
 @@|sdk.pushmessage.samsung.com^
 @@|gld.push.samsungosp.com^
-@@|api.onesignal.com^
-@@|mc3qh67ltyyw2cr-w7r169gr6nk8.device.marketingcloudapis.com^
-@@|shortintl.push.heytapmobile.com^
-! --- Ecosistema Apple (iCloud, iOS, macOS) sincronización, actualizaciones y localización ---
-@@|gs-loc.apple.com^
-@@/^gsp[0-9]{1,2}-ssl\.apple\.com$/
-@@|gs-loc.ls-apple.com.akadns.net^
+@@||wns.windows.com^
+
+! --- Ecosistemas Apple y Google / Android Core ---
 @@|cl1.apple.com^
 @@|cl2.apple.com^
 @@|cl3.apple.com^
 @@|cl4.apple.com^
 @@|cl5.apple.com^
-! --- Ecosistema Google y Android servicios core, ubicación y búsqueda ---
+@@|gs-loc.apple.com^
+@@/^gsp[0-9]{1,2}-ssl\.apple\.com$/
+@@|cstat.cdn-apple.com^
+@@|gs-loc.ls-apple.com.akadns.net^
+@@|supl.google.com^
+@@|auditrecording-pa.googleapis.com^
 @@|findmydevice-pa.googleapis.com^
 @@|spot-pa.googleapis.com^
-@@|supl.google.com^
 @@|nts.xtracloud.net^
 @@|path1.xtracloud.net^
 @@|path2.xtracloud.net^
 @@|path3.xtracloud.net^
-@@|auditrecording-pa.googleapis.com^
-! --- Ecosistemas Móviles Android (Motorola, OPPO, Samsung, Xiaomi, Huawei) ---
+
+! --- Ecosistemas Móviles Android (OEMs y Configuración Remota) ---
 @@|conn-service-eu-04.allawnos.com^
 @@|conn-service-eu-05.allawnos.com^
 @@|conn-service-sg-04.allawnos.com^
@@ -96,36 +110,40 @@
 @@|sau-server-in.allawnos.com^
 @@|sau-server-sg.allawnos.com^
 @@|sau-server-us.allawnos.com^
-@@|findapi.micloud.xiaomi.net^
-@@|find.api.micloud.xiaomi.net^
-@@|g.find.api.micloud.xiaomi.net^
-@@|us.find.api.micloud.xiaomi.net^
-@@|api.device.xiaomi.net^
-@@|eu.global.market.xiaomi.com^
-@@|global.market.xiaomi.com^
-@@|sg.global.market.xiaomi.com^
-@@|h3.market.xiaomi.com^
-@@|i3.market.xiaomi.com^
-@@|sf0.market.xiaomi.com^
-@@|register.xmpush.global.xiaomi.com^
-@@|register.xmpush.xiaomi.com^
-@@|app.chat.global.xiaomi.net^
-@@|resolver.msg.global.xiaomi.net^
-@@|resolver.msg.xiaomi.net^
-@@|sg.app.chat.global.xiaomi.net^
-@@|api.sec.intl.miui.com^
 @@|grs.dbankcloud.asia^
 @@|grs.dbankcloud.cn^
 @@|grs.dbankcloud.com^
 @@|grs.dbankcloud.eu^
 @@|grs.dbankcloud.ru^
-! --- Feature Flags y Configuración Remota de Aplicaciones ---
+@@|api.sec.intl.miui.com^
 @@|statsigapi.net^
-!
-!
+@@|eu.global.market.xiaomi.com^
+@@|global.market.xiaomi.com^
+@@|h3.market.xiaomi.com^
+@@|i3.market.xiaomi.com^
+@@|register.xmpush.global.xiaomi.com^
+@@|register.xmpush.xiaomi.com^
+@@|sf0.market.xiaomi.com^
+@@|sg.global.market.xiaomi.com^
+@@|api.device.xiaomi.net^
+@@|api.g.micloud.xiaomi.net^
+@@|api.micloud.xiaomi.net^
+@@|app.chat.global.xiaomi.net^
+@@|find.api.micloud.xiaomi.net^
+@@|findapi.micloud.xiaomi.net^
+@@|g.find.api.micloud.xiaomi.net^
+@@|resolver.msg.global.xiaomi.net^
+@@|resolver.msg.xiaomi.net^
+@@|sg.app.chat.global.xiaomi.net^
+@@|us.find.api.micloud.xiaomi.net^
+@@|us.statusapi.micloud.xiaomi.net^
+
+
 ! [CAT:4] SERVICIOS FINANCIEROS, BANCA Y COMERCIO TRANSACCIONAL
 ! ------------------------------------------------------------
-! --- Autenticación 3D Secure (3DS) y Prevención de Fraude validación transaccional ---
+! --- Banca, 3D Secure (3DS) y Prevención de Fraude ---
+@@|content22.bancanet.banamex.com^
+@@|wup-biocatch-app.bancoppel.com^
 @@||cardinalcommerce.com^
 @@|api.forter.com^
 @@|cdn0.forter.com^
@@ -133,114 +151,122 @@
 @@|cdn4.forter.com^
 @@|cdn6.forter.com^
 @@|cdn9.forter.com^
+@@|cdnbc-logs.hsbc.com.mx^
+@@|cdnbc-wup.hsbc.com.mx^
+@@|cdntm.hsbc.com.mx^
+@@|service4.us.incognia.com^
 @@|aa.online-metrix.net^
-@@|h.online-metrix.net^
 @@|h-sdk.online-metrix.net^
+@@|h.online-metrix.net^
 @@|h64.online-metrix.net^
 @@|beacon.riskified.com^
 @@|img.riskified.com^
 @@|api.sift.com^
 @@|dp.signifyd.com^
 @@|imgs.signifyd.com^
-@@|wup-biocatch-app.bancoppel.com^
-@@|content22.bancanet.banamex.com^
-@@|cdnbc-logs.hsbc.com.mx^
-@@|cdnbc-wup.hsbc.com.mx^
-@@|cdntm.hsbc.com.mx^
-@@|service4.us.incognia.com^
-! --- Pasarelas de Pago y Billeteras Digitales ---
+@@|wup-a4494242.us.v2.we-stats.com^
+
+! --- Pasarelas de Pago, Billeteras y Checkout E-Commerce ---
 @@|api-cf.affirm.com^
+@@|unagi-na.amazon.com^
+@@|unagi.amazon.com^
+@@|js.memberful.com^
 @@|b.stats.paypal.com^
 @@|m.stripe.com^
 @@|m.stripe.network^
-@@|js.memberful.com^
-! --- Comercio Electrónico Transaccional plataformas de compra y checkout ---
-@@|unagi.amazon.com^
-@@|unagi-na.amazon.com^
-@@|io.vtex.com.br^
 @@|audid-api.taobao.com^
-!
-!
+@@|io.vtex.com.br^
+
+
 ! [CAT:5] ENTRETENIMIENTO, MEDIOS Y PROTECCION DRM
 ! ------------------------------------------------
-! --- Protección DRM y Licencias de Contenido (Widevine / FairPlay) ---
+! --- Licencias DRM (Widevine / FairPlay) y QoS ---
 @@|licensing.bitmovin.com^
-@@|entitlements.jwplayer.com^
-! --- YouTube, Netflix, Twitch y Streaming de Audio ---
-@@||aiv-cdn.net^
-@@||pv-cdn.net^
-@@|api.us-east-1.aiv-delivery.net^
-@@|global.telemetry.insights.video.a2z.com^
-@@|cws.conviva.com^
 @@|cws-us-east-1.conviva.com^
+@@|cws.conviva.com^
+@@|entitlements.jwplayer.com^
+
+! --- Plataformas de Streaming y Video ---
+@@|global.telemetry.insights.video.a2z.com^
+@@||aiv-cdn.net^
+@@|api.us-east-1.aiv-delivery.net^
+@@|graphql.api.dailymotion.com^
 @@||googlevideo.com^
 @@|ichnaea-web.netflix.com^
 @@|logs.netflix.com^
 @@|nrdp25.logs.netflix.com^
+@@||pv-cdn.net^
 @@|s.youtube.com^
-@@|graphql.api.dailymotion.com^
-!
-!
+
+
 ! [CAT:6] COMUNICACION INTERPERSONAL Y REDES SOCIALES
 ! ----------------------------------------------------
 ! --- Redes Sociales y Contenido Multimedia ---
-@@|gateway.instagram.com^
-@@|graph.instagram.com^
-@@|graph-fallback.instagram.com^
-@@|api.snapkit.com^
-@@|ton.twimg.com^
-@@|p16-capcut-sign-sg.ibyteimg.com^
+@@|tnc16-alisg.byteoversea.com^
+@@|tnc16-useast1a.byteoversea.com^
+@@|tnc-sg.capcutapi.com^
 @@|tt-gecko-sg.capcutapi.com^
-@@|tnc-boot.tiktokv.com^
-@@|tnc0-normal-alisg.tiktokv.com^
+@@|p16-capcut-sign-sg.ibyteimg.com^
+@@|gateway.instagram.com^
+@@|graph-fallback.instagram.com^
+@@|graph.instagram.com^
+@@|tnc16-alisg.isnssdk.com^
+@@|tnc16-useast1a.isnssdk.com^
+@@|api.snapkit.com^
 @@|frontier.tiktokv.com^
 @@|mssdk19-normal-alisg.tiktokv.com^
 @@|mssdk22-normal-alisg.tiktokv.com^
 @@|oec19-normal-alisg.tiktokv.com^
 @@|oec22-normal-alisg.tiktokv.com^
-!
-!
+@@|tnc-boot.tiktokv.com^
+@@|tnc0-normal-alisg.tiktokv.com^
+@@|frontier.tiktokv.us^
+@@|tnc16-normal-useast8.tiktokv.us^
+@@|tnc19-normal-useast5.tiktokv.us^
+@@|ton.twimg.com^
+
+
 ! [CAT:7] GAMING Y ECOSISTEMAS DE ENTRETENIMIENTO INTERACTIVO
 ! -----------------------------------------------------------
-! --- Consolas y Plataformas de Juego ---
-@@|nsx-e.np.dl.playstation.net^
-! --- Descargas y Distribución de Archivos ---
+! --- Consolas, Plataformas de Juego y Descargas ---
 @@/^download[0-9]{1,5}\.mediafire\.com$/
-!
-!
+@@|nsx-e.np.dl.playstation.net^
+
+
 ! [CAT:8] HARDWARE ESPECIALIZADO, SMART TV E IOT
 ! ----------------------------------------------
 ! --- Ecosistema Samsung Smart TV (Tizen) y SmartThings ---
-@@|sso.internetat.tv^
 @@|d1oxlq5h9kq8q5.cloudfront.net^
-@@|gpm-v2.samsungqbe.com^
-@@|osb.samsungqbe.com^
-@@|osb-v2.samsungqbe.com^
-@@|osb-ussvc.samsungqbe.com^
-@@|osb-ussvc-v2.samsungqbe.com^
-@@|osb-auth-ussvc-v2.samsungqbe.com^
-@@|osb-auth-v2.samsungqbe.com^
-@@|osb-apps.samsungqbe.com^
-@@|osb-apps-v2.samsungqbe.com^
-@@|osb-tnc-v2-appsacc.samsungqbe.com^
+@@|sso.internetat.tv^
+@@|cdn.samsungcloudsolution.com^
 @@|time.samsungcloudsolution.com^
 @@|lcprd1.samsungcloudsolution.net^
 @@|otnprd10.samsungcloudsolution.net^
-@@|cdn.samsungcloudsolution.com^
+@@|gpm-v2.samsungqbe.com^
+@@|osb-apps-v2.samsungqbe.com^
+@@|osb-apps.samsungqbe.com^
+@@|osb-auth-ussvc-v2.samsungqbe.com^
+@@|osb-auth-v2.samsungqbe.com^
+@@|osb-tnc-v2-appsacc.samsungqbe.com^
+@@|osb-ussvc-v2.samsungqbe.com^
+@@|osb-ussvc.samsungqbe.com^
+@@|osb-v2.samsungqbe.com^
+@@|osb.samsungqbe.com^
+
 ! --- Ecosistema LG Smart TV (webOS) y ThinQ ---
 @@|us.ibs.lgappstv.com^
 @@|aic-ngfts.lge.com^
 @@|qt2-ngfts.lge.com^
 @@|aic-gfts.nextlgsdp.com^
-@@|mx.nextlgsdp.com^
 @@|mx.ibs.nextlgsdp.com^
+@@|mx.nextlgsdp.com^
 @@|ngfts.nextlgsdp.com^
 @@|us.nextlgsdp.com^
-!
-!
+
+
 ! [CAT:9] DIAGNOSTICO DE RED Y OVERRIDES LOCALES
 ! ----------------------------------------------
 ! --- Verificación de IP Pública ---
-@@|api.ipify.org^$client=127.0.0.1
 @@|ipv4.icanhazip.com^$client=127.0.0.1
 @@|ifconfig.me^$client=127.0.0.1
+@@|api.ipify.org^$client=127.0.0.1
