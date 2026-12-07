@@ -38,6 +38,7 @@
 @@|cdn.cookielaw.org^
 @@|api-js.datadome.co^
 @@|api-sdk.datadome.co^
+@@|the.gatekeeperconsent.com^
 @@|6d27632d65d34400.threatcast.guardsquare.com^
 @@|geolocation.onetrust.com^
 @@|privacyportal.onetrust.com^
@@ -45,11 +46,15 @@
 @@|client.perimeterx.net^
 @@|collector.perimeterx.net^
 @@/^collector-px[a-z0-9]+\.perimeterx\.net$/
+@@|sdk.privacy-center.org^
 @@|b.px-cdn.net^
 @@|client.px-cloud.net^
 @@|collector.px-cloud.net^
+@@|ift.px-cloud.net^
+@@|ri.px-cloud.net^
 @@|tzm.px-cloud.net^
 @@/^collector-[a-z0-9-]+\.px-cloud\.net$/
+@@|p11.techlab-cdn.com^
 @@|aggregator.service.usercentrics.eu^
 @@|api.usercentrics.eu^
 @@|app.usercentrics.eu^
@@ -62,6 +67,7 @@
 @@|g.live.com^
 @@|inference.location.live.net^
 @@||livefilestore.com^
+@@|collections.mp.microsoft.com^
 @@|geo.prod.do.dsp.mp.microsoft.com^
 @@|geover.prod.do.dsp.mp.microsoft.com^
 @@|uhf.microsoft.com^
@@ -95,6 +101,8 @@
 @@|auditrecording-pa.googleapis.com^
 @@|findmydevice-pa.googleapis.com^
 @@|spot-pa.googleapis.com^
+@@|t1.gstatic.com^
+@@|t2.gstatic.com^
 @@|nts.xtracloud.net^
 @@|path1.xtracloud.net^
 @@|path2.xtracloud.net^
@@ -146,11 +154,14 @@
 ! [CAT:4] SERVICIOS FINANCIEROS, BANCA Y COMERCIO TRANSACCIONAL
 ! ------------------------------------------------------------
 ! --- Banca, 3D Secure (3DS) y Prevención de Fraude ---
+@@|ynuf.aliapp.org^
 @@|content22.bancanet.banamex.com^
 @@|wup-biocatch-app.bancoppel.com^
 @@|elsw.banorte.com^
 @@||cardinalcommerce.com^
+@@|tm.cybersource.com^
 @@|api.forter.com^
+@@|cc376223223c.cdn4.forter.com^
 @@|cdn0.forter.com^
 @@|cdn3.forter.com^
 @@|cdn4.forter.com^
@@ -160,13 +171,16 @@
 @@|cdnbc-wup.hsbc.com.mx^
 @@|cdntm.hsbc.com.mx^
 @@|service4.us.incognia.com^
+@@|i.konduto.com^
 @@|aa.online-metrix.net^
 @@|h.online-metrix.net^
 @@|h-sdk.online-metrix.net^
 @@|h64.online-metrix.net^
 @@|beacon.riskified.com^
+@@|c.riskified.com^
 @@|img.riskified.com^
 @@|api.sift.com^
+@@|cdn-scripts.signifyd.com^
 @@|dp.signifyd.com^
 @@|imgs.signifyd.com^
 @@|wup-a4494242.us.v2.we-stats.com^
@@ -209,6 +223,7 @@
 ! [CAT:6] COMUNICACION INTERPERSONAL Y REDES SOCIALES
 ! ----------------------------------------------------
 ! --- Redes Sociales y Contenido Multimedia ---
+@@|frontier.byteoversea.com^
 @@|tnc16-alisg.byteoversea.com^
 @@|tnc16-useast1a.byteoversea.com^
 @@|tnc-sg.capcutapi.com^
