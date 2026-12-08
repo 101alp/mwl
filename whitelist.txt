@@ -33,8 +33,8 @@
 @@|safebrowsing.googleapis.com^
 @@|proxy.safebrowsing.apple^
 @@|token.safebrowsing.apple^
-
 ! --- Anti-Bot, RASP y Gestión de Consentimiento (CMP) ---
+@@|assets.adobedtm.com^
 @@|cdn.cookielaw.org^
 @@|api-js.datadome.co^
 @@|api-sdk.datadome.co^
@@ -50,11 +50,13 @@
 @@|b.px-cdn.net^
 @@|client.px-cloud.net^
 @@|collector.px-cloud.net^
+@@|dvp.px-cloud.net^
 @@|ift.px-cloud.net^
 @@|ri.px-cloud.net^
 @@|tzm.px-cloud.net^
 @@/^collector-[a-z0-9-]+\.px-cloud\.net$/
 @@|p11.techlab-cdn.com^
+@@|consent.trustarc.com^
 @@|aggregator.service.usercentrics.eu^
 @@|api.usercentrics.eu^
 @@|app.usercentrics.eu^
@@ -64,7 +66,6 @@
 ! [CAT:3] SISTEMAS OPERATIVOS, IDENTIDAD CLOUD Y NOTIFICACIONES PUSH
 ! ------------------------------------------------------------------
 ! --- Microsoft, Windows y Azure AD ---
-@@|g.live.com^
 @@|inference.location.live.net^
 @@||livefilestore.com^
 @@|collections.mp.microsoft.com^
@@ -73,20 +74,21 @@
 @@|uhf.microsoft.com^
 @@|wcpstatic.microsoft.com^
 @@|config.edge.skype.com^
-
 ! --- Notificaciones Push Multiplataforma ---
 @@||push.apple.com^
 @@|mqtt-mini.facebook.com^
 @@|fcm.googleapis.com^
+@@|fcmtoken.googleapis.com^
 @@|firebaseinstallations.googleapis.com^
 @@|shortintl.push.heytapmobile.com^
 @@|mc3qh67ltyyw2cr-w7r169gr6nk8.device.marketingcloudapis.com^
+@@|mc7dx8wzs3cz278f84lf0yrcsxw8.device.marketingcloudapis.com^
+@@|mcvcjdltsvy8sf2v5tcz7zw-j404.device.marketingcloudapis.com^
 @@|push.services.mozilla.com^
 @@|api.onesignal.com^
 @@|sdk.pushmessage.samsung.com^
 @@|gld.push.samsungosp.com^
 @@||wns.windows.com^
-
 ! --- Ecosistemas Apple y Google / Android Core ---
 @@|gs-loc.ls-apple.com.akadns.net^
 @@|cl1.apple.com^
@@ -96,10 +98,13 @@
 @@|cl5.apple.com^
 @@|gs-loc.apple.com^
 @@/^gsp[0-9]{1,2}-ssl\.apple\.com$/
+@@|lcdn-locator.apple.com^
 @@|cstat.cdn-apple.com^
 @@|supl.google.com^
 @@|auditrecording-pa.googleapis.com^
 @@|findmydevice-pa.googleapis.com^
+@@|geomobileservices-pa.googleapis.com^
+@@|notifications-ueeshp-pa.googleapis.com^
 @@|spot-pa.googleapis.com^
 @@|t1.gstatic.com^
 @@|t2.gstatic.com^
@@ -107,7 +112,6 @@
 @@|path1.xtracloud.net^
 @@|path2.xtracloud.net^
 @@|path3.xtracloud.net^
-
 ! --- Ecosistemas Móviles Android (OEMs y Configuración Remota) ---
 @@|conn-service-eu-04.allawnos.com^
 @@|conn-service-eu-05.allawnos.com^
@@ -148,6 +152,7 @@
 @@|resolver.msg.global.xiaomi.net^
 @@|sg.app.chat.global.xiaomi.net^
 @@|us.find.api.micloud.xiaomi.net^
+@@|us.galleryapi.micloud.xiaomi.net^
 @@|us.statusapi.micloud.xiaomi.net^
 
 
@@ -160,7 +165,9 @@
 @@|elsw.banorte.com^
 @@||cardinalcommerce.com^
 @@|tm.cybersource.com^
+@@|2cd4634f9fc78e746b081dd2ef9fabd94cd6f7147-cc376223223c.cdn.forter.com^
 @@|api.forter.com^
+@@|m.api.forter.com^
 @@|cc376223223c.cdn4.forter.com^
 @@|cdn0.forter.com^
 @@|cdn3.forter.com^
@@ -176,21 +183,26 @@
 @@|h.online-metrix.net^
 @@|h-sdk.online-metrix.net^
 @@|h64.online-metrix.net^
+@@/^[a-z0-9]{53}sac\.d\.aa\.online-metrix\.net$/
 @@|beacon.riskified.com^
 @@|c.riskified.com^
 @@|img.riskified.com^
 @@|api.sift.com^
+@@|api3.siftscience.com^
 @@|cdn-scripts.signifyd.com^
 @@|dp.signifyd.com^
 @@|imgs.signifyd.com^
 @@|wup-a4494242.us.v2.we-stats.com^
-
+@@|log-a4494242.us.v2.we-stats.com^
 ! --- Pasarelas de Pago, Billeteras y Checkout E-Commerce ---
 @@|api-cf.affirm.com^
 @@|aax-us-east-retail-direct.amazon.com^
 @@|unagi.amazon.com^
+@@|unagi.amazon.com.mx^
 @@|unagi-na.amazon.com^
 @@|js.memberful.com^
+@@|matt.mercadolibre.com^
+@@|matt.mercadolibre.com.mx^
 @@|b.stats.paypal.com^
 @@|m.stripe.com^
 @@|m.stripe.network^
@@ -205,7 +217,6 @@
 @@|cws.conviva.com^
 @@|cws-us-east-1.conviva.com^
 @@|entitlements.jwplayer.com^
-
 ! --- Plataformas de Streaming y Video ---
 @@|global.telemetry.insights.video.a2z.com^
 @@||aiv-cdn.net^
@@ -276,7 +287,6 @@
 @@|osb-ussvc.samsungqbe.com^
 @@|osb-ussvc-v2.samsungqbe.com^
 @@|osb-v2.samsungqbe.com^
-
 ! --- Ecosistema LG Smart TV (webOS) y ThinQ ---
 @@|us.ibs.lgappstv.com^
 @@|aic-ngfts.lge.com^
