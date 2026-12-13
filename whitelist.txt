@@ -113,12 +113,6 @@
 @@|path2.xtracloud.net^
 @@|path3.xtracloud.net^
 ! --- Ecosistemas Móviles Android (OEMs y Configuración Remota) ---
-@@|conn-service-eu-04.allawnos.com^
-@@|conn-service-eu-05.allawnos.com^
-@@|conn-service-sg-04.allawnos.com^
-@@|conn-service-sg-05.allawnos.com^
-@@|conn-service-us-04.allawnos.com^
-@@|conn-service-us-05.allawnos.com^
 @@|cota-service-sg.allawnos.com^
 @@|sau-server-eu.allawnos.com^
 @@|sau-server-in.allawnos.com^
@@ -177,6 +171,7 @@
 @@|cdnbc-logs.hsbc.com.mx^
 @@|cdnbc-wup.hsbc.com.mx^
 @@|cdntm.hsbc.com.mx^
+@@|service2.us.incognia.com^
 @@|service4.us.incognia.com^
 @@|i.konduto.com^
 @@|aa.online-metrix.net^
@@ -184,6 +179,7 @@
 @@|h-sdk.online-metrix.net^
 @@|h64.online-metrix.net^
 @@/^[a-z0-9]{53}sac\.d\.aa\.online-metrix\.net$/
+@@/^(k8vif92e|w2txo5aa)[a-z0-9]{48}sac\.d\.aa\.online-metrix\.net$/
 @@|beacon.riskified.com^
 @@|c.riskified.com^
 @@|img.riskified.com^
@@ -304,3 +300,9 @@
 @@|ipv4.icanhazip.com^$client=127.0.0.1
 @@|ifconfig.me^$client=127.0.0.1
 @@|api.ipify.org^$client=127.0.0.1
+! --- Excepciones quirúrgicas solo para 192.168.0.100 ---
+@@|cleverwebserver.com^$client='192.168.0.100'
+@@|cuty.io^$client='192.168.0.100'
+@@|cdn.cuty.io^$client='192.168.0.100'
+@@|pagead2.googlesyndication.com^$client='192.168.0.100'
+@@|static.nresystems.com^$client='192.168.0.100'
