@@ -16,7 +16,7 @@
 
 ! [CAT:1] CONECTIVIDAD CORE, SINCRONIZACION DE TIEMPO Y PORTALES CAUTIVOS
 ! -----------------------------------------------------------------------
-! --- Sincronización Temporal (NTP), STUN y Portales Cautivos (NCSI) ---
+! --- Sincronización Temporal (NTP), STUN y Portales Cautivos ---
 @@|stun.l.google.com^
 @@|time.izatcloud.net^
 @@|connect.rom.miui.com^
@@ -55,7 +55,7 @@
 
 ! [CAT:3] SISTEMAS OPERATIVOS, IDENTIDAD CLOUD Y NOTIFICACIONES PUSH
 ! ------------------------------------------------------------------
-! --- Microsoft, Windows y Azure AD ---
+! --- Microsoft y Windows (Configuración y CDN) ---
 @@|wcpstatic.microsoft.com^
 ! --- Notificaciones Push Multiplataforma ---
 @@||push.apple.com^
@@ -72,7 +72,7 @@
 @@|sdk.pushmessage.samsung.com^
 @@|gld.push.samsungosp.com^
 @@||wns.windows.com^
-! --- Ecosistemas Apple y Google / Android Core ---
+! --- Ecosistemas Apple y Google / Android Core (Geolocalización y Red) ---
 @@|gs-loc.ls-apple.com.akadns.net^
 @@|cl1.apple.com^
 @@|cl2.apple.com^
@@ -80,8 +80,8 @@
 @@|cl4.apple.com^
 @@|cl5.apple.com^
 @@|gs-loc.apple.com^
-@@/^gsp[0-9]{1,2}-ssl\.apple\.com$/
 @@|lcdn-locator.apple.com^
+@@/^gsp[0-9]{1,2}-ssl\.apple\.com$/
 @@|cstat.cdn-apple.com^
 @@|supl.google.com^
 @@|t1.gstatic.com^
@@ -97,8 +97,8 @@
 @@|grs.dbankcloud.com^
 @@|grs.dbankcloud.eu^
 @@|grs.dbankcloud.ru^
-@@|register.xmpush.global.xiaomi.com^
 @@|register.xmpush.xiaomi.com^
+@@|register.xmpush.global.xiaomi.com^
 @@|api.g.micloud.xiaomi.net^
 @@|api.micloud.xiaomi.net^
 @@|app.chat.global.xiaomi.net^
@@ -118,13 +118,13 @@
 @@|tm.cybersource.com^
 @@|2cd4634f9fc78e746b081dd2ef9fabd94cd6f7147-cc376223223c.cdn.forter.com^
 @@|api.forter.com^
-@@|m.api.forter.com^
 @@|cc376223223c.cdn4.forter.com^
 @@|cdn0.forter.com^
 @@|cdn3.forter.com^
 @@|cdn4.forter.com^
 @@|cdn6.forter.com^
 @@|cdn9.forter.com^
+@@|m.api.forter.com^
 @@|cdnbc-logs.hsbc.com.mx^
 @@|cdnbc-wup.hsbc.com.mx^
 @@|cdntm.hsbc.com.mx^
@@ -135,8 +135,8 @@
 @@|h.online-metrix.net^
 @@|h-sdk.online-metrix.net^
 @@|h64.online-metrix.net^
-@@/^[a-z0-9]{53}sac\.d\.aa\.online-metrix\.net$/
 @@/^(k8vif92e|w2txo5aa)[a-z0-9]{48}sac\.d\.aa\.online-metrix\.net$/
+@@/^[a-z0-9]{53}sac\.d\.aa\.online-metrix\.net$/
 @@|beacon.riskified.com^
 @@|c.riskified.com^
 @@|img.riskified.com^
@@ -145,8 +145,8 @@
 @@|cdn-scripts.signifyd.com^
 @@|dp.signifyd.com^
 @@|imgs.signifyd.com^
-@@|wup-a4494242.us.v2.we-stats.com^
 @@|log-a4494242.us.v2.we-stats.com^
+@@|wup-a4494242.us.v2.we-stats.com^
 ! --- Pasarelas de Pago, Billeteras y Checkout E-Commerce ---
 @@|api-cf.affirm.com^
 @@|js.memberful.com^
@@ -178,8 +178,8 @@
 ! --- Redes Sociales y Contenido Multimedia ---
 @@|frontier.byteoversea.com^
 @@|gateway.instagram.com^
-@@|graph-fallback.instagram.com^
 @@|graph.instagram.com^
+@@|graph-fallback.instagram.com^
 @@|api.snapkit.com^
 @@|frontier.tiktokv.com^
 @@|mssdk19-normal-alisg.tiktokv.com^
@@ -192,7 +192,7 @@
 
 ! [CAT:7] GAMING Y ECOSISTEMAS DE ENTRETENIMIENTO INTERACTIVO
 ! -----------------------------------------------------------
-! --- Consolas, Plataformas de Juego y Descargas ---
+! --- Consolas, Plataformas de Juego y Descargas Directas ---
 @@/^download[0-9]{1,5}\.mediafire\.com$/
 @@|nsx-e.np.dl.playstation.net^
 
@@ -225,7 +225,7 @@
 @@|ipv4.icanhazip.com^$client=127.0.0.1
 @@|ifconfig.me^$client=127.0.0.1
 @@|api.ipify.org^$client=127.0.0.1
-! --- Excepciones quirúrgicas solo para 192.168.0.100 ---
+! --- Excepciones quirúrgicas por cliente (192.168.0.100) ---
 @@|cleverwebserver.com^$client='192.168.0.100'
 @@|cuty.io^$client='192.168.0.100'
 @@|cdn.cuty.io^$client='192.168.0.100'
