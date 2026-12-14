@@ -231,3 +231,4 @@
 @@|scripts.cleverwebserver.com^$client='192.168.0.100'
 @@|sads.adsboosters.xyz^$client='192.168.0.100'
 @@|grop.net^$client='192.168.0.100'
+@@|wingsmob.com^$client='192.168.0.100'
