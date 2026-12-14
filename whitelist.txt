@@ -225,10 +225,12 @@
 @@|ipv4.icanhazip.com^$client=127.0.0.1
 @@|ifconfig.me^$client=127.0.0.1
 @@|api.ipify.org^$client=127.0.0.1
-! --- Conjunto Mínimo Definitivo Acortadores (192.168.0.100) ---
+! --- Conjunto Mínimo Antirrastreo Acortadores (192.168.0.100) ---
+@@|sads.adsboosters.xyz^$client='192.168.0.100'
+@@|scripts.cleverwebserver.com^$client='192.168.0.100'
+@@|ui.cleverwebserver.com^$client='192.168.0.100'
 @@|cuty.io^$client='192.168.0.100'
 @@|cdn.cuty.io^$client='192.168.0.100'
-@@|scripts.cleverwebserver.com^$client='192.168.0.100'
-@@|sads.adsboosters.xyz^$client='192.168.0.100'
 @@|grop.net^$client='192.168.0.100'
+@@|sowve.com^$client='192.168.0.100'
 @@|wingsmob.com^$client='192.168.0.100'
