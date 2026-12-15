@@ -20,6 +20,7 @@
 @@|stun.l.google.com^
 @@|time.izatcloud.net^
 @@|connect.rom.miui.com^
+@@|stun.voiparound.com^
 @@|time.xtracloud.net^
 
 
@@ -29,6 +30,10 @@
 @@|cdn.cookielaw.org^
 @@|api-js.datadome.co^
 @@|api-sdk.datadome.co^
+@@|ohttp-relay-safebrowsing-android.google.fastly-edge.com^
+@@|android-safebrowsing.google.com^
+@@|safebrowsing.google.com^
+@@|safebrowsing.googleapis.com^
 @@|6d27632d65d34400.threatcast.guardsquare.com^
 @@|geolocation.onetrust.com^
 @@|privacyportal.onetrust.com^
@@ -45,6 +50,7 @@
 @@|ri.px-cloud.net^
 @@|tzm.px-cloud.net^
 @@/^collector-[a-z0-9-]+\.px-cloud\.net$/
+@@|token.safebrowsing.apple^
 @@|p11.techlab-cdn.com^
 @@|consent.trustarc.com^
 @@|aggregator.service.usercentrics.eu^
@@ -56,6 +62,9 @@
 ! [CAT:3] SISTEMAS OPERATIVOS, IDENTIDAD CLOUD Y NOTIFICACIONES PUSH
 ! ------------------------------------------------------------------
 ! --- Microsoft y Windows (Configuración y CDN) ---
+@@|g.live.com^
+@@|geo.prod.do.dsp.mp.microsoft.com^
+@@|geover.prod.do.dsp.mp.microsoft.com^
 @@|wcpstatic.microsoft.com^
 ! --- Notificaciones Push Multiplataforma ---
 @@||push.apple.com^
@@ -116,27 +125,26 @@
 @@|elsw.banorte.com^
 @@||cardinalcommerce.com^
 @@|tm.cybersource.com^
-@@|2cd4634f9fc78e746b081dd2ef9fabd94cd6f7147-cc376223223c.cdn.forter.com^
 @@|api.forter.com^
-@@|cc376223223c.cdn4.forter.com^
 @@|cdn0.forter.com^
 @@|cdn3.forter.com^
 @@|cdn4.forter.com^
 @@|cdn6.forter.com^
 @@|cdn9.forter.com^
 @@|m.api.forter.com^
+@@/^[a-f0-9-]+\.cdn4?\.forter\.com$/
 @@|cdnbc-logs.hsbc.com.mx^
 @@|cdnbc-wup.hsbc.com.mx^
 @@|cdntm.hsbc.com.mx^
 @@|service2.us.incognia.com^
 @@|service4.us.incognia.com^
+@@|ssl.kaptcha.com^
 @@|i.konduto.com^
 @@|aa.online-metrix.net^
 @@|h.online-metrix.net^
 @@|h-sdk.online-metrix.net^
 @@|h64.online-metrix.net^
-@@/^(k8vif92e|w2txo5aa)[a-z0-9]{48}sac\.d\.aa\.online-metrix\.net$/
-@@/^[a-z0-9]{53}sac\.d\.aa\.online-metrix\.net$/
+@@/^[a-z0-9]+\.d\.aa\.online-metrix\.net$/
 @@|beacon.riskified.com^
 @@|c.riskified.com^
 @@|img.riskified.com^
@@ -149,10 +157,13 @@
 @@|wup-a4494242.us.v2.we-stats.com^
 ! --- Pasarelas de Pago, Billeteras y Checkout E-Commerce ---
 @@|api-cf.affirm.com^
+@@|gepi.global-e.com^
 @@|js.memberful.com^
 @@|matt.mercadolibre.com^
 @@|matt.mercadolibre.com.mx^
 @@|b.stats.paypal.com^
+@@|i.paypal.com^
+@@|shark11124.pcapredict.com^
 @@|m.stripe.com^
 @@|m.stripe.network^
 @@|audid-api.taobao.com^
@@ -177,9 +188,14 @@
 ! ----------------------------------------------------
 ! --- Redes Sociales y Contenido Multimedia ---
 @@|frontier.byteoversea.com^
+@@|api.helpshift.com^
 @@|gateway.instagram.com^
 @@|graph.instagram.com^
 @@|graph-fallback.instagram.com^
+@@|api-cloudfront.life360.com^
+@@|oauth.partner.life360.com^
+@@|carhartt.my.salesforce-scrt.com^
+@@|config.edge.skype.com^
 @@|api.snapkit.com^
 @@|frontier.tiktokv.com^
 @@|mssdk19-normal-alisg.tiktokv.com^
@@ -208,6 +224,9 @@
 @@|time.samsungcloudsolution.com^
 @@|lcprd1.samsungcloudsolution.net^
 @@|otnprd10.samsungcloudsolution.net^
+@@|osb-auth-ussvc-v2.samsungqbe.com^
+@@|osb-ussvc-v2.samsungqbe.com^
+@@|osb-v2.samsungqbe.com^
 ! --- Ecosistema LG Smart TV (webOS) y ThinQ ---
 @@|us.ibs.lgappstv.com^
 @@|aic-ngfts.lge.com^
