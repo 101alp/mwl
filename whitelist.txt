@@ -20,6 +20,7 @@
 @@|stun.l.google.com^
 @@|time.izatcloud.net^
 @@|connect.rom.miui.com^
+@@|stun.services.mozilla.com^
 @@|stun.voiparound.com^
 @@|time.xtracloud.net^
 
@@ -106,8 +107,10 @@
 @@|grs.dbankcloud.com^
 @@|grs.dbankcloud.eu^
 @@|grs.dbankcloud.ru^
-@@|register.xmpush.xiaomi.com^
+@@|grs.platform.dbankcloud.ru^
+@@|sgpac.account.xiaomi.com^
 @@|register.xmpush.global.xiaomi.com^
+@@|register.xmpush.xiaomi.com^
 @@|api.g.micloud.xiaomi.net^
 @@|api.micloud.xiaomi.net^
 @@|app.chat.global.xiaomi.net^
@@ -122,8 +125,10 @@
 @@|ynuf.aliapp.org^
 @@|content22.bancanet.banamex.com^
 @@|wup-biocatch-app.bancoppel.com^
+@@|elsl.banorte.com^
 @@|elsw.banorte.com^
 @@||cardinalcommerce.com^
+@@|device.clearsale.com.br^
 @@|tm.cybersource.com^
 @@|api.forter.com^
 @@|cdn0.forter.com^
@@ -150,6 +155,7 @@
 @@|img.riskified.com^
 @@|api.sift.com^
 @@|api3.siftscience.com^
+@@|cdn.siftscience.com^
 @@|cdn-scripts.signifyd.com^
 @@|dp.signifyd.com^
 @@|imgs.signifyd.com^
@@ -211,6 +217,7 @@
 ! --- Consolas, Plataformas de Juego y Descargas Directas ---
 @@/^download[0-9]{1,5}\.mediafire\.com$/
 @@|nsx-e.np.dl.playstation.net^
+@@|realtime-signalr.roblox.com^
 
 
 ! [CAT:8] HARDWARE ESPECIALIZADO, SMART TV E IOT
