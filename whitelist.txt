@@ -28,6 +28,7 @@
 ! [CAT:2] SEGURIDAD CRIPTOGRAFICA, CERTIFICADOS Y VALIDACION ANTI-BOT
 ! -------------------------------------------------------------------
 ! --- Anti-Bot, RASP y Gestión de Consentimiento (CMP) ---
+@@|token.safebrowsing.apple^
 @@|cdn.cookielaw.org^
 @@|api-js.datadome.co^
 @@|api-sdk.datadome.co^
@@ -35,7 +36,7 @@
 @@|android-safebrowsing.google.com^
 @@|safebrowsing.google.com^
 @@|safebrowsing.googleapis.com^
-@@|6d27632d65d34400.threatcast.guardsquare.com^
+@@/^[a-f0-9]{16}\.threatcast\.guardsquare\.com$/
 @@|geolocation.onetrust.com^
 @@|privacyportal.onetrust.com^
 @@|mobile-data.onetrust.io^
@@ -51,7 +52,6 @@
 @@|ri.px-cloud.net^
 @@|tzm.px-cloud.net^
 @@/^collector-[a-z0-9-]+\.px-cloud\.net$/
-@@|token.safebrowsing.apple^
 @@|p11.techlab-cdn.com^
 @@|consent.trustarc.com^
 @@|aggregator.service.usercentrics.eu^
@@ -107,16 +107,16 @@
 @@|grs.dbankcloud.eu^
 @@|grs.dbankcloud.ru^
 @@|grs.platform.dbankcloud.ru^
-@@|sgpac.account.xiaomi.com^
 @@|register.xmpush.global.xiaomi.com^
 @@|register.xmpush.xiaomi.com^
+@@|sgpac.account.xiaomi.com^
 @@|api.g.micloud.xiaomi.net^
 @@|api.micloud.xiaomi.net^
 @@|app.chat.global.xiaomi.net^
 @@|find.api.micloud.xiaomi.net^
 @@|findapi.micloud.xiaomi.net^
-@@|resolver.msg.xiaomi.net^
 @@|resolver.msg.global.xiaomi.net^
+@@|resolver.msg.xiaomi.net^
 @@|sg.app.chat.global.xiaomi.net^
 @@|us.find.api.micloud.xiaomi.net^
 
@@ -148,8 +148,8 @@
 @@|ssl.kaptcha.com^
 @@|i.konduto.com^
 @@|aa.online-metrix.net^
-@@|h.online-metrix.net^
 @@|h-sdk.online-metrix.net^
+@@|h.online-metrix.net^
 @@|h64.online-metrix.net^
 @@/^[a-z0-9]+\.d\.aa\.online-metrix\.net$/
 @@|beacon.riskified.com^
@@ -161,8 +161,7 @@
 @@|cdn-scripts.signifyd.com^
 @@|dp.signifyd.com^
 @@|imgs.signifyd.com^
-@@|log-a4494242.us.v2.we-stats.com^
-@@|wup-a4494242.us.v2.we-stats.com^
+@@/^(log|wup)-[a-f0-9]{8}\.[a-z]{2}\.v[0-9]\.we-stats\.com$/
 ! --- Pasarelas de Pago, Billeteras y Checkout E-Commerce ---
 @@|api-cf.affirm.com^
 @@|gepi.global-e.com^
@@ -198,18 +197,15 @@
 @@|frontier.byteoversea.com^
 @@|api.helpshift.com^
 @@|gateway.instagram.com^
-@@|graph.instagram.com^
 @@|graph-fallback.instagram.com^
+@@|graph.instagram.com^
 @@|api-cloudfront.life360.com^
 @@|oauth.partner.life360.com^
 @@|carhartt.my.salesforce-scrt.com^
 @@|config.edge.skype.com^
 @@|api.snapkit.com^
 @@|frontier.tiktokv.com^
-@@|mssdk19-normal-alisg.tiktokv.com^
-@@|mssdk22-normal-alisg.tiktokv.com^
-@@|oec19-normal-alisg.tiktokv.com^
-@@|oec22-normal-alisg.tiktokv.com^
+@@/^(mssdk|oec)[0-9]{2}-normal-alisg\.tiktokv\.com$/
 @@|frontier.tiktokv.us^
 @@|ton.twimg.com^
 
@@ -244,8 +240,8 @@
 @@|aic-ngfts.lge.com^
 @@|qt2-ngfts.lge.com^
 @@|aic-gfts.nextlgsdp.com^
-@@|mx.nextlgsdp.com^
 @@|mx.ibs.nextlgsdp.com^
+@@|mx.nextlgsdp.com^
 @@|ngfts.nextlgsdp.com^
 @@|us.nextlgsdp.com^
 
@@ -257,11 +253,11 @@
 @@|ifconfig.me^$client=127.0.0.1
 @@|api.ipify.org^$client=127.0.0.1
 ! --- Conjunto Mínimo Antirrastreo Acortadores (192.168.0.100) ---
-@@|sads.adsboosters.xyz^$client='192.168.0.100'
-@@|scripts.cleverwebserver.com^$client='192.168.0.100'
-@@|ui.cleverwebserver.com^$client='192.168.0.100'
-@@|cuty.io^$client='192.168.0.100'
-@@|cdn.cuty.io^$client='192.168.0.100'
-@@|grop.net^$client='192.168.0.100'
-@@|sowve.com^$client='192.168.0.100'
-@@|wingsmob.com^$client='192.168.0.100'
+@@|sads.adsboosters.xyz^$client=192.168.0.100
+@@|scripts.cleverwebserver.com^$client=192.168.0.100
+@@|ui.cleverwebserver.com^$client=192.168.0.100
+@@|cdn.cuty.io^$client=192.168.0.100
+@@|cuty.io^$client=192.168.0.100
+@@|grop.net^$client=192.168.0.100
+@@|sowve.com^$client=192.168.0.100
+@@|wingsmob.com^$client=192.168.0.100
