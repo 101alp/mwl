@@ -64,6 +64,7 @@
 ! ------------------------------------------------------------------
 ! --- Microsoft y Windows (Configuración y CDN) ---
 @@|g.live.com^
+@@|collections.mp.microsoft.com^
 @@|geo.prod.do.dsp.mp.microsoft.com^
 @@|geover.prod.do.dsp.mp.microsoft.com^
 @@|wcpstatic.microsoft.com^
@@ -114,9 +115,12 @@
 @@|api.g.micloud.xiaomi.net^
 @@|api.micloud.xiaomi.net^
 @@|app.chat.global.xiaomi.net^
+@@|find.api.micloud.xiaomi.net^
+@@|findapi.micloud.xiaomi.net^
 @@|resolver.msg.xiaomi.net^
 @@|resolver.msg.global.xiaomi.net^
 @@|sg.app.chat.global.xiaomi.net^
+@@|us.find.api.micloud.xiaomi.net^
 
 
 ! [CAT:4] SERVICIOS FINANCIEROS, BANCA Y COMERCIO TRANSACCIONAL
@@ -231,9 +235,12 @@
 @@|time.samsungcloudsolution.com^
 @@|lcprd1.samsungcloudsolution.net^
 @@|otnprd10.samsungcloudsolution.net^
+@@|osb-apps-v2.samsungqbe.com^
 @@|osb-auth-ussvc-v2.samsungqbe.com^
+@@|osb-auth-v2.samsungqbe.com^
 @@|osb-ussvc-v2.samsungqbe.com^
 @@|osb-v2.samsungqbe.com^
+@@|scs.samsungqbe.com^
 ! --- Ecosistema LG Smart TV (webOS) y ThinQ ---
 @@|us.ibs.lgappstv.com^
 @@|aic-ngfts.lge.com^
