@@ -75,9 +75,7 @@
 @@|fcmtoken.googleapis.com^
 @@|firebaseinstallations.googleapis.com^
 @@|shortintl.push.heytapmobile.com^
-@@|mc3qh67ltyyw2cr-w7r169gr6nk8.device.marketingcloudapis.com^
-@@|mc7dx8wzs3cz278f84lf0yrcsxw8.device.marketingcloudapis.com^
-@@|mcvcjdltsvy8sf2v5tcz7zw-j404.device.marketingcloudapis.com^
+@@/^mc[a-z0-9-]{26}\.device\.marketingcloudapis\.com$/
 @@|push.services.mozilla.com^
 @@|api.onesignal.com^
 @@|sdk.pushmessage.samsung.com^
